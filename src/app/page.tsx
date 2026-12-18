@@ -23,6 +23,19 @@ const METHOD: { title: L; body: L }[] = [
 
 const DEMOS: { href?: string; pillar: Pillar; title: L; pain: L; result: L }[] = [
   {
+    href: '/receptionist',
+    pillar: 'sales',
+    title: { pt: 'Secretária no WhatsApp', en: 'Front desk by text' },
+    pain: {
+      pt: 'Paciente manda mensagem fora do horário e ninguém responde. Quem esquece de voltar simplesmente some.',
+      en: "Patients text after hours and nobody answers. The ones who forget to come back simply disappear.",
+    },
+    result: {
+      pt: 'Um agente responde na hora, marca na agenda, lembra a consulta na véspera e chama de volta quem está na hora do retorno.',
+      en: 'An agent answers right away, books on the agenda, sends the reminder the day before and brings back patients who are due.',
+    },
+  },
+  {
     pillar: 'sales',
     href: '/triage',
     title: { pt: 'Caixa de entrada que se organiza sozinha', en: 'An inbox that sorts itself' },
@@ -81,8 +94,8 @@ export default function Home() {
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-stone-600">
             {t({
-              pt: `Demonstrações funcionando numa empresa fictícia, a ${company.name}, distribuidora em ${company.city} com cerca de ${company.employees} funcionários. Os mesmos clientes, produtos, pedidos e títulos aparecem em todas, para contar uma história só. Em inglês, a mesma história roda numa distribuidora americana.`,
-              en: `Working demos on a fictional company, ${company.name}, a distributor in ${company.city} with about ${company.employees} employees. The same customers, products, orders and invoices appear in every demo, so they tell a single story. In Portuguese, the same story runs on a Brazilian distributor.`,
+              pt: `Demonstrações funcionando numa empresa fictícia, a ${company.name}, distribuidora em ${company.city} com cerca de ${company.employees} funcionários. Os mesmos clientes, produtos, pedidos e títulos aparecem em todas, para contar uma história só. A secretária no WhatsApp roda numa clínica de podologia fictícia. Em inglês, tudo roda em empresas americanas.`,
+              en: `Working demos on a fictional company, ${company.name}, a distributor in ${company.city} with about ${company.employees} employees. The same customers, products, orders and invoices appear in every demo, so they tell a single story. The front desk demo runs on a fictional foot care clinic. In Portuguese, everything runs on Brazilian companies.`,
             })}
           </p>
 

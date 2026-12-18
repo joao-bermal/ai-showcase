@@ -32,3 +32,7 @@ npm run precompute -- en         # same in English, into src/data/triaged.en.jso
 ## Hosted
 
 Set `ANTHROPIC_API_KEY` and `DEMO_PASSWORD` in the Vercel project. The password gate (`src/proxy.ts`) protects every page and API route; `LIVE_TRIAGE_DAILY_LIMIT` caps live triage calls per server instance. Keep a spend limit on the Claude Console workspace as the real ceiling.
+
+## Demo: front desk by text
+
+`/receptionist`: chat as a patient of a fictional foot care clinic (Brazilian in Portuguese on WhatsApp, American in English by text). A Claude agent works the demo agenda with tools (look up the patient, find open times, book, reschedule, cancel, alert the team), handles red flags by handing off to a person, and the clinic side shows the agent's steps, the agenda, the recall list (patients due back, with a simulated recall message) and tomorrow's reminders. Each patient message costs a few cents with Claude Opus 5.5 at low effort.
