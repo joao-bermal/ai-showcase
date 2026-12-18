@@ -98,7 +98,7 @@ const PASSO_FIRME: Clinic = {
   ],
   fillerNames: ['Luciana Alves', 'Marcos Pereira', 'Sandra Costa', 'Eduardo Silva', 'Patrícia Gomes', 'Ricardo Araújo', 'Vera Lúcia Santos', 'Thiago Moreira', 'Juliana Freitas', 'Sérgio Barbosa', 'Regina Teixeira', 'Fábio Cardoso'],
   templates: {
-    recall: 'Oi, {nome}! Aqui é da Clínica Passo Firme. Já faz {dias} dias desde a sua última visita ({servico}), e o ideal é voltar a cada {intervalo} dias. Quer que eu veja um horário para você esta semana?',
+    recall: 'Oi, {nome}, tudo bem? Aqui é da Clínica Passo Firme 😊 Faz um tempinho que você não vem e lembramos de você por aqui. Quer que eu veja um horário que fique bom pra você nos próximos dias?',
     reminder: 'Oi, {nome}! Passando para lembrar do seu horário amanhã às {hora} com {profissional} ({servico}). Para confirmar, é só responder SIM. Se precisar remarcar, me avise por aqui.',
   },
   personas: [
@@ -155,7 +155,7 @@ const STRIDE: Clinic = {
   ],
   fillerNames: ['Linda Hayes', 'Mark Perry', 'Sandra Cole', 'Eddie Silva', 'Patty Graham', 'Rick Allen', 'Vera Sanders', 'Tom Moore', 'Julie Foster', 'Steve Barnes', 'Regina Tate', 'Frank Carr'],
   templates: {
-    recall: "Hi {nome}, it's Stride Foot Care. It's been {dias} days since your last visit ({servico}), and we usually recommend coming back every {intervalo} days. Want me to find you a time this week?",
+    recall: "Hi {nome}, hope you're doing well! It's Stride Foot Care 😊 It's been a little while since we last saw you, so we wanted to check in. Want me to find a time that works for you in the next few days?",
     reminder: 'Hi {nome}, a reminder of your appointment tomorrow at {hora} with {profissional} ({servico}). Reply YES to confirm, or text us here if you need to reschedule.',
   },
   personas: [
