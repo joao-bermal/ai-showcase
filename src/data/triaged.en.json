@@ -1,0 +1,1272 @@
+{
+  "M01": {
+    "record": {
+      "category": "order",
+      "category_reason": "The customer is placing a product order with specified items and quantities.",
+      "priority": "medium",
+      "priority_reason": "Tier B retailer with a routine restock order for Monday; account in good standing and all items in stock.",
+      "department": "sales",
+      "sentiment": "neutral",
+      "summary": "Wants to order cables, 20 A breakers and 10 A outlets for delivery on Monday.",
+      "customer_id": "C005",
+      "fields": {
+        "company": "Casa do Eletricista Sousas Ltda",
+        "contact_name": "Valdir",
+        "contact": "(19) 99654-1123",
+        "cnpj": "08.331.572/0001-30",
+        "deadline": "Monday (2026-12-21)",
+        "delivery_address": null,
+        "referenced_documents": [],
+        "amount_mentioned": null
+      },
+      "items": [
+        {
+          "as_written": "5 roll cable 2.5 blue",
+          "sku": "CAB-FLEX-2.5-AZ",
+          "quantity": 5,
+          "unit": "100 m roll"
+        },
+        {
+          "as_written": "3 roll 2.5 green",
+          "sku": "CAB-FLEX-2.5-VD",
+          "quantity": 3,
+          "unit": "100 m roll"
+        },
+        {
+          "as_written": "10 breaker 20a",
+          "sku": "DJ-MONO-20",
+          "quantity": 10,
+          "unit": "piece"
+        },
+        {
+          "as_written": "1 box of outlet 10a white (the one w 10 units)",
+          "sku": "TOM-10-BR",
+          "quantity": 10,
+          "unit": "piece"
+        }
+      ],
+      "alerts": [
+        "Outlets are sold per piece in the catalog; '1 box of 10' interpreted as 10 pieces, so confirm with the customer.",
+        "Breaker type not specified; assumed single-pole 20 A (DJ-MONO-20).",
+        "All items are in stock; estimated order total at list price is about R$1,883 (5 x R$199.90 + 3 x R$199.90 + 10 x R$14.50 + 10 x R$11.90), above the R$300 delivery minimum.",
+        "NF 88301 (R$2,310.50) is open but not yet due (2027-01-02)."
+      ],
+      "next_step": "Confirm the outlet quantity and the breaker type, then enter the order in the ERP and confirm Monday delivery to Sousas with logistics.",
+      "suggested_reply": "Morning, Valdir! Got it: 5 rolls of 2.5 blue, 3 rolls of 2.5 green, 10 single-pole 20 A breakers and 10 white 10 A outlets. All in stock. Just confirming: is it 10 outlets total, and are the breakers single-pole? I'll check Monday delivery with logistics and confirm shortly. Thanks!",
+      "confidence": 0.88
+    },
+    "model": "claude-opus-5-5",
+    "ms": 7543,
+    "usage": {
+      "input": 136,
+      "output": 874,
+      "cacheRead": 0,
+      "cacheWrite": 6522
+    },
+    "triagedAt": "2026-12-18T04:07:25.527Z",
+    "lang": "en"
+  },
+  "M02": {
+    "record": {
+      "category": "quote",
+      "category_reason": "The customer is asking for a priced proposal for a list of materials for a new site, not placing a firm order.",
+      "priority": "high",
+      "priority_reason": "A-tier customer with a large quote, likely well above R$20,000, needed by Tuesday Dec 22.",
+      "department": "quotes",
+      "sentiment": "neutral",
+      "summary": "Wants a quote for electrical materials for tower A of Residencial Jardim Botânico, with staggered delivery from Jan 11 and the proposal due by Dec 22.",
+      "customer_id": "C004",
+      "fields": {
+        "company": "MRZ Incorporadora S.A.",
+        "contact_name": "Patrícia Moreira",
+        "contact": "suprimentos@mrz-incorporadora.com.br",
+        "cnpj": "12.904.633/0001-45",
+        "deadline": "Proposal by 2026-12-22; staggered delivery starting 2027-01-11",
+        "delivery_address": "Rua das Paineiras, 400, Campinas",
+        "referenced_documents": [],
+        "amount_mentioned": null
+      },
+      "items": [
+        {
+          "as_written": "20 rolls of 2.5 mm² flexible cable blue",
+          "sku": "CAB-FLEX-2.5-AZ",
+          "quantity": 20,
+          "unit": "100 m roll"
+        },
+        {
+          "as_written": "20 rolls of 2.5 mm² flexible cable black",
+          "sku": "CAB-FLEX-2.5-PT",
+          "quantity": 20,
+          "unit": "100 m roll"
+        },
+        {
+          "as_written": "20 rolls of 2.5 mm² flexible cable green",
+          "sku": "CAB-FLEX-2.5-VD",
+          "quantity": 20,
+          "unit": "100 m roll"
+        },
+        {
+          "as_written": "40 rolls of 1.5 mm² blue cable",
+          "sku": "CAB-FLEX-1.5-AZ",
+          "quantity": 40,
+          "unit": "100 m roll"
+        },
+        {
+          "as_written": "25 rolls of 6 mm² black cable",
+          "sku": "CAB-FLEX-6-PT",
+          "quantity": 25,
+          "unit": "100 m roll"
+        },
+        {
+          "as_written": "10 rolls of 10 mm² black cable",
+          "sku": "CAB-FLEX-10-PT",
+          "quantity": 10,
+          "unit": "100 m roll"
+        },
+        {
+          "as_written": "48 distribution boards for 24 breakers",
+          "sku": "QD-24",
+          "quantity": 48,
+          "unit": "piece"
+        },
+        {
+          "as_written": "600 single-pole 20 A breakers",
+          "sku": "DJ-MONO-20",
+          "quantity": 600,
+          "unit": "piece"
+        },
+        {
+          "as_written": "96 two-pole RCDs 40 A 30 mA",
+          "sku": "DR-40-30",
+          "quantity": 96,
+          "unit": "piece"
+        },
+        {
+          "as_written": "96 SPDs 275 V",
+          "sku": "DPS-275-20",
+          "quantity": 96,
+          "unit": "piece"
+        },
+        {
+          "as_written": "3,000 4x2 wall boxes",
+          "sku": "CX-4X2",
+          "quantity": 3000,
+          "unit": "piece"
+        },
+        {
+          "as_written": "120 rolls of 3/4\" corrugated conduit",
+          "sku": "ELD-CORR-3/4",
+          "quantity": 120,
+          "unit": "50 m roll"
+        },
+        {
+          "as_written": "1,500 white 10 A outlets",
+          "sku": "TOM-10-BR",
+          "quantity": 1500,
+          "unit": "piece"
+        },
+        {
+          "as_written": "40 LED emergency lights",
+          "sku": null,
+          "quantity": 40,
+          "unit": "piece"
+        }
+      ],
+      "alerts": [
+        "The list-price total for catalog items is about R$111,000, above R$20,000, so the discount must be negotiated by the sales manager.",
+        "QD-24 has only 6 in stock against 48 requested.",
+        "DJ-MONO-20 has 410 in stock against 600 requested.",
+        "DR-40-30 has 38 in stock against 96 requested.",
+        "CX-4X2 has 2,400 in stock against 3,000 requested.",
+        "ELD-CORR-3/4 has 70 in stock against 120 requested.",
+        "TOM-10-BR has 600 in stock against 1,500 requested.",
+        "CAB-FLEX-10-PT has 12 in stock, just enough for the 10 requested.",
+        "LED emergency lights have no catalog match."
+      ],
+      "next_step": "Build the quote in the ERP, involve the sales manager for the discount, and check with purchasing on lead times for the short items and a sourcing option for emergency lights, so the proposal goes out by Dec 22.",
+      "suggested_reply": "Good morning, Patrícia,\n\nThank you for thinking of us for tower A of Residencial Jardim Botânico. We have received your list and are preparing the proposal, with staggered delivery from January 11 to Rua das Paineiras, 400, and your usual 35-day terms.\n\nGiven the volume, our sales manager will review the commercial terms. We are also checking supply lead times for some items and an option for the LED emergency lights. We will send the proposal by Tuesday, December 22.\n\nIf you have any questions in the meantime, just let us know.\n\nBest regards,\nThe Horizonte team",
+      "confidence": 0.93
+    },
+    "model": "claude-opus-5-5",
+    "ms": 13079,
+    "usage": {
+      "input": 474,
+      "output": 1662,
+      "cacheRead": 0,
+      "cacheWrite": 6522
+    },
+    "triagedAt": "2026-12-18T04:07:31.096Z",
+    "lang": "en"
+  },
+  "M03": {
+    "record": {
+      "category": "complaint",
+      "category_reason": "Customer is complaining that order PV-24877 was not delivered and no one updated him.",
+      "priority": "high",
+      "priority_reason": "Angry B-tier customer with an idle crew, demanding delivery today and threatening to switch suppliers.",
+      "department": "after_sales",
+      "sentiment": "angry",
+      "summary": "Wants order PV-24877 (cables and boards) delivered today; crew idle at Sumaré site, threatening to change supplier.",
+      "customer_id": "C003",
+      "fields": {
+        "company": "Pedra Forte Construções Ltda",
+        "contact_name": "Lucas Pedroso",
+        "contact": "compras@pedraforte.com.br",
+        "cnpj": "33.716.420/0001-91",
+        "deadline": "2026-12-18 (today)",
+        "delivery_address": "Sumaré site (address not given)",
+        "referenced_documents": [
+          "PV-24877"
+        ],
+        "amount_mentioned": null
+      },
+      "items": [
+        {
+          "as_written": "cable",
+          "sku": null,
+          "quantity": null,
+          "unit": null
+        },
+        {
+          "as_written": "boards",
+          "sku": "QD-12",
+          "quantity": null,
+          "unit": "piece"
+        }
+      ],
+      "alerts": [
+        "Order PV-24877 (R$8,340.00) is held by finance because of overdue invoice NF 87650.",
+        "Invoice NF 87650 (R$6,212.40) has been overdue since 2026-11-28, more than 10 days, and carries a 2% fine plus 1% monthly interest.",
+        "The customer apparently was never told the order was on hold.",
+        "The order includes 2.5 and 6 mm² cables and 12-way boards; all are in stock (CAB-FLEX-6-PT has 30 rolls, QD-12 has 44)."
+      ],
+      "next_step": "Call Lucas right away to apologize for the lack of communication and explain the finance hold. Loop in finance (Silvia Rocha) to settle NF 87650, then ask logistics whether a same-day delivery is possible once payment is confirmed.",
+      "suggested_reply": "Good morning, Lucas,\n\nI'm sorry. You should have heard from us before today, and I understand how frustrating it is to have a crew waiting on site.\n\nI checked order PV-24877. It is on hold with our finance team because invoice NF 87650 (R$6,212.40, due Nov 28) is still open. Our policy holds orders when an invoice is more than 10 days overdue. We should have told you this right away, and we didn't.\n\nThe materials are in stock. As soon as the invoice is settled, the order can be released. I'm contacting our finance team and Silvia on your side now to speed this up. If you've already paid, please send us the receipt and we'll check it immediately. I'll also ask logistics how quickly we can deliver once the order is released, and I'll get back to you this morning.\n\nThe Horizonte team",
+      "confidence": 0.92
+    },
+    "model": "claude-opus-5-5",
+    "ms": 10071,
+    "usage": {
+      "input": 231,
+      "output": 932,
+      "cacheRead": 0,
+      "cacheWrite": 6522
+    },
+    "triagedAt": "2026-12-18T04:07:28.074Z",
+    "lang": "en"
+  },
+  "M04": {
+    "record": {
+      "category": "billing",
+      "category_reason": "The customer is asking for a duplicate boleto for an invoice.",
+      "priority": "medium",
+      "priority_reason": "Tier C customer asking for a boleto to pay an invoice that is already overdue, so settling it quickly matters.",
+      "department": "finance",
+      "sentiment": "positive",
+      "summary": "Wants a copy of the boleto for invoice NF 88105, which is already overdue.",
+      "customer_id": "C006",
+      "fields": {
+        "company": "Elétrica Ponto Certo Comércio Ltda ME",
+        "contact_name": "Daniela",
+        "contact": "(19) 98877-3350",
+        "cnpj": "19.645.208/0001-77",
+        "deadline": null,
+        "delivery_address": null,
+        "referenced_documents": [
+          "NF 88105"
+        ],
+        "amount_mentioned": null
+      },
+      "items": [],
+      "alerts": [
+        "NF 88105 (R$2,840.90) was due on 2026-12-16 and is overdue, so a 2% fine and 1% monthly interest apply.",
+        "If the invoice stays unpaid for more than 10 days past due, new orders will be held by finance."
+      ],
+      "next_step": "Forward the request to finance (financeiro@horizonte-eletricos.com.br) to issue an updated boleto for NF 88105 with the fine and interest. Then send it to Daniela.",
+      "suggested_reply": "Hi Daniela, all good, thanks! 😊 I've passed this to our finance team so they can send you an updated boleto for NF 88105. Just a heads-up: it was due on Dec 16, so the 2% fine and 1% monthly interest will be added. If you need anything else from finance, you can also reach them at financeiro@horizonte-eletricos.com.br. The Horizonte team",
+      "confidence": 0.95
+    },
+    "model": "claude-opus-5-5",
+    "ms": 5759,
+    "usage": {
+      "input": 104,
+      "output": 571,
+      "cacheRead": 0,
+      "cacheWrite": 6522
+    },
+    "triagedAt": "2026-12-18T04:07:23.790Z",
+    "lang": "en"
+  },
+  "M05": {
+    "record": {
+      "category": "technical_question",
+      "category_reason": "The sender asks whether a specific RCD is suitable for an electric shower installation.",
+      "priority": "low",
+      "priority_reason": "Unregistered sender with a simple technical question, no order or deadline involved.",
+      "department": "technical",
+      "sentiment": "neutral",
+      "summary": "Wants to know if the 40 A RCD is suitable for a 7,500 W / 220 V electric shower or if a larger one is needed.",
+      "customer_id": null,
+      "fields": {
+        "company": null,
+        "contact_name": "Edson Lima",
+        "contact": "edson.eletrica@gmail.com",
+        "cnpj": null,
+        "deadline": null,
+        "delivery_address": null,
+        "referenced_documents": [],
+        "amount_mentioned": null
+      },
+      "items": [
+        {
+          "as_written": "40 A RCD",
+          "sku": "DR-40-30",
+          "quantity": null,
+          "unit": "piece"
+        }
+      ],
+      "alerts": [
+        "Sender is not a registered customer; sales require a CNPJ or registered electrician status.",
+        "A 7,500 W shower at 220 V draws about 34 A, close to the 40 A RCD rating, so technical support should confirm sizing (a four-pole 63 A RCD, DR-63-30, is also available with 9 in stock)."
+      ],
+      "next_step": "Forward to technical support to answer the RCD sizing question, and invite the electrician to register if he wants to buy.",
+      "suggested_reply": "Hi Edson,\n\nThanks for reaching out. I've passed your question about using our 40 A RCD (DR-40-30) with a 7,500 W, 220 V electric shower to our technical support team. They'll check the sizing and get back to you shortly.\n\nIf you'd like to buy from us, we sell to companies and registered electricians. Just send us your details and we'll help you get registered.\n\nThe Horizonte team",
+      "confidence": 0.9
+    },
+    "model": "claude-opus-5-5",
+    "ms": 5634,
+    "usage": {
+      "input": 133,
+      "output": 604,
+      "cacheRead": 6522,
+      "cacheWrite": 0
+    },
+    "triagedAt": "2026-12-18T04:07:29.444Z",
+    "lang": "en"
+  },
+  "M06": {
+    "record": {
+      "category": "technical_question",
+      "category_reason": "The customer asks for technical advice on a four-pole 63 A RCD that trips repeatedly on a welding load and asks for a better-suited product.",
+      "priority": "high",
+      "priority_reason": "A-tier factory customer whose welding line is disrupted by nuisance tripping several times a day.",
+      "department": "technical",
+      "sentiment": "neutral",
+      "summary": "Wants technical advice or a better-suited product because the 63 A four-pole RCD from PV-24855 keeps tripping on the welding line board, and asks whether someone can visit.",
+      "customer_id": "C008",
+      "fields": {
+        "company": "Metalúrgica Taquaral Ltda",
+        "contact_name": "Sérgio Kato",
+        "contact": "manutencao@metaltaquaral.com.br",
+        "cnpj": "05.762.318/0001-54",
+        "deadline": null,
+        "delivery_address": null,
+        "referenced_documents": [
+          "PV-24855"
+        ],
+        "amount_mentioned": null
+      },
+      "items": [
+        {
+          "as_written": "four-pole 63 A RCD",
+          "sku": "DR-63-30",
+          "quantity": null,
+          "unit": "piece"
+        }
+      ],
+      "alerts": [
+        "Customer asked for a site visit; policy is no installs or visits, so offer partner installers instead.",
+        "DR-63-30 has only 9 units in stock.",
+        "Possible defect: the customer says they already replaced the RCD once, so the warranty process may apply if a fault is confirmed."
+      ],
+      "next_step": "Send the case to technical support to advise on RCD selection for welding loads (for example leakage currents or a different RCD type). Offer a partner installer for on-site diagnosis, and start a warranty collection if a defect is suspected.",
+      "suggested_reply": "Hello Sérgio,\n\nThanks for the detailed description. I'm sorry to hear about the trips on the welding line.\n\nI've passed your case to our technical support team. They will look at whether a different device suits a welding load better and get back to you with guidance. If they suspect a fault in the RCD itself, we can collect it for inspection under the manufacturer's warranty.\n\nWe don't do site visits ourselves. We can, however, put you in touch with one of our partner installers to check the board on site. Just let us know if you'd like that.\n\nWe'll be in touch soon.\n\nThe Horizonte team",
+      "confidence": 0.9
+    },
+    "model": "claude-opus-5-5",
+    "ms": 8263,
+    "usage": {
+      "input": 239,
+      "output": 766,
+      "cacheRead": 6522,
+      "cacheWrite": 0
+    },
+    "triagedAt": "2026-12-18T04:07:33.812Z",
+    "lang": "en"
+  },
+  "M07": {
+    "record": {
+      "category": "return_exchange",
+      "category_reason": "Customer received 18 W LED panels instead of the 24 W ordered and requests an exchange.",
+      "priority": "high",
+      "priority_reason": "A-tier customer, our shipping error, with a site deadline (ceiling closes on the 28th).",
+      "department": "after_sales",
+      "sentiment": "neutral",
+      "summary": "Wants an exchange of 24 LED panels delivered as 18 W instead of the 24 W ordered on PV-24890 / NF 88230, by next Friday.",
+      "customer_id": "C002",
+      "fields": {
+        "company": "Alicerce Engenharia e Obras Ltda",
+        "contact_name": "Fábio Nunes",
+        "contact": "fabio@alicerceeng.com.br",
+        "cnpj": "27.553.901/0001-08",
+        "deadline": "Next Friday (2026-12-25); ceiling closes on 2026-12-28",
+        "delivery_address": null,
+        "referenced_documents": [
+          "PV-24890",
+          "NF 88230"
+        ],
+        "amount_mentioned": null
+      },
+      "items": [
+        {
+          "as_written": "24 LED panels of 18 W",
+          "sku": "LUM-PAINEL-18",
+          "quantity": 24,
+          "unit": "piece"
+        },
+        {
+          "as_written": "24 W (ordered)",
+          "sku": "LUM-PAINEL-24",
+          "quantity": 24,
+          "unit": "piece"
+        }
+      ],
+      "alerts": [
+        "The ERP shows PV-24890 delivered on Dec 16, but the customer says it arrived yesterday (Dec 17).",
+        "The requested 'next Friday' is Dec 25, which is likely a holiday; confirm the date with the customer.",
+        "Stock of LUM-PAINEL-24 is 180, enough for the replacement.",
+        "Check whether NF 88230 needs a correction or return invoice for the wrong item."
+      ],
+      "next_step": "Confirm the picking error with logistics. Then schedule pickup of the 24 sealed 18 W panels and delivery of 24 W panels at no cost within 2 business days.",
+      "suggested_reply": "Hello Fábio,\n\nThanks for letting us know, and sorry for the mix-up with order PV-24890 (NF 88230). If we sent the wrong item, the exchange is on us at no cost. We'll pick up the 24 sealed 18 W panels and replace them with the 24 W panels you ordered within 2 business days.\n\nOur logistics team is checking the schedule now. We'll get back to you shortly to confirm the pickup and delivery date, well before the ceiling closes on the 28th. Could you also confirm the site address and the best contact person there?\n\nBest regards,\nThe Horizonte team",
+      "confidence": 0.93
+    },
+    "model": "claude-opus-5-5",
+    "ms": 7911,
+    "usage": {
+      "input": 203,
+      "output": 866,
+      "cacheRead": 6522,
+      "cacheWrite": 0
+    },
+    "triagedAt": "2026-12-18T04:07:36.005Z",
+    "lang": "en"
+  },
+  "M08": {
+    "record": {
+      "category": "quote",
+      "category_reason": "Customer asks for availability and price of LED floodlights before deciding to buy.",
+      "priority": "medium",
+      "priority_reason": "Small C-tier installer asking for a price with no deadline, but a quick reply may close the sale.",
+      "department": "sales",
+      "sentiment": "neutral",
+      "summary": "Wants the price and availability of 100 W LED floodlights, may buy 6.",
+      "customer_id": "C010",
+      "fields": {
+        "company": "RJ Instalações Elétricas (Ricardo Jesus)",
+        "contact_name": "Ricardo Jesus",
+        "contact": "(19) 99107-6654",
+        "cnpj": "38.442.915/0001-20",
+        "deadline": null,
+        "delivery_address": null,
+        "referenced_documents": [],
+        "amount_mentioned": null
+      },
+      "items": [
+        {
+          "as_written": "100w led floodlight",
+          "sku": "REF-LED-100",
+          "quantity": 6,
+          "unit": "piece"
+        }
+      ],
+      "alerts": [
+        "Previous order PV-24910 (R$1,250.00) is still waiting for Pix payment confirmation.",
+        "6 floodlights at list price total R$534.00, above the R$300 delivery minimum; customer pays cash (Pix)."
+      ],
+      "next_step": "Reply with the list price of R$89.00 per unit and confirm stock (22 available). Ask whether he wants delivery in Paulínia or pickup.",
+      "suggested_reply": "Hi Ricardo! Yes, we have the 100 W LED floodlight (6500 K, IP66) in stock. It's R$89.00 each, so R$534.00 for 6. Want us to deliver in Paulínia or will you pick it up? Payment by Pix, as usual. The Horizonte team",
+      "confidence": 0.9
+    },
+    "model": "claude-opus-5-5",
+    "ms": 5704,
+    "usage": {
+      "input": 97,
+      "output": 565,
+      "cacheRead": 6522,
+      "cacheWrite": 0
+    },
+    "triagedAt": "2026-12-18T04:07:35.167Z",
+    "lang": "en"
+  },
+  "M09": {
+    "record": {
+      "category": "order",
+      "category_reason": "The customer wants to confirm delivery of an existing order and add items to it.",
+      "priority": "high",
+      "priority_reason": "A-tier customer asking to confirm tomorrow's delivery and add items before it ships.",
+      "department": "logistics",
+      "sentiment": "positive",
+      "summary": "Wants confirmation that PV-24903 ships on Dec 19 and asks to add 4 QD-24 distribution boards to the same order.",
+      "customer_id": "C001",
+      "fields": {
+        "company": "Construtora Vale Verde Ltda",
+        "contact_name": "Renata Albuquerque",
+        "contact": "renata.compras@valeverde-construtora.com.br",
+        "cnpj": "41.208.375/0001-62",
+        "deadline": "2026-12-19",
+        "delivery_address": null,
+        "referenced_documents": [
+          "PV-24903"
+        ],
+        "amount_mentioned": null
+      },
+      "items": [
+        {
+          "as_written": "4 distribution boards for 24 breakers",
+          "sku": "QD-24",
+          "quantity": 4,
+          "unit": "piece"
+        }
+      ],
+      "alerts": [
+        "PV-24903 (R$9,870.00) is being picked, with delivery planned for Dec 19.",
+        "QD-24 has only 6 units in stock, which covers the 4 requested but leaves little margin.",
+        "Open invoice NF 88412 (R$18,430.00) is due 2026-12-22 and is not overdue."
+      ],
+      "next_step": "Check with logistics that PV-24903 is still on for Dec 19 and whether 4 QD-24 can be added while it is being picked. Reserve the stock, then confirm with Renata.",
+      "suggested_reply": "Hi Renata,\n\nThanks for your message! Our system shows PV-24903 being picked, with delivery planned for tomorrow, Dec 19. We have the 24-breaker distribution boards in stock. I'm checking with our logistics team whether we can add the 4 boards to this order before it ships. I'll get back to you shortly to confirm both points.\n\nBest regards,\nThe Horizonte team",
+      "confidence": 0.93
+    },
+    "model": "claude-opus-5-5",
+    "ms": 5829,
+    "usage": {
+      "input": 182,
+      "output": 667,
+      "cacheRead": 6522,
+      "cacheWrite": 0
+    },
+    "triagedAt": "2026-12-18T04:07:36.945Z",
+    "lang": "en"
+  },
+  "M10": {
+    "record": {
+      "category": "other",
+      "category_reason": "Unsolicited marketing pitch for SEO and paid traffic services, i.e. spam.",
+      "priority": "low",
+      "priority_reason": "Unregistered sender with a cold sales pitch and no customer impact.",
+      "department": "sales",
+      "sentiment": "neutral",
+      "summary": "Marketing agency wants to book a 15-minute call to sell SEO and paid traffic services.",
+      "customer_id": null,
+      "fields": {
+        "company": "Growth Leads Digital",
+        "contact_name": null,
+        "contact": "contato@growthleads-digital.com",
+        "cnpj": null,
+        "deadline": null,
+        "delivery_address": null,
+        "referenced_documents": [],
+        "amount_mentioned": null
+      },
+      "items": [],
+      "alerts": [
+        "Sender is not a registered customer.",
+        "Message is unsolicited marketing (spam)."
+      ],
+      "next_step": "Archive as spam; no reply needed.",
+      "suggested_reply": null,
+      "confidence": 0.97
+    },
+    "model": "claude-opus-5-5",
+    "ms": 3033,
+    "usage": {
+      "input": 136,
+      "output": 309,
+      "cacheRead": 6522,
+      "cacheWrite": 0
+    },
+    "triagedAt": "2026-12-18T04:07:36.865Z",
+    "lang": "en"
+  },
+  "M11": {
+    "record": {
+      "category": "technical_question",
+      "category_reason": "The customer is asking whether the company installs lighting and needs help getting the garage lighting fixed.",
+      "priority": "medium",
+      "priority_reason": "C-tier cash customer with a weekend deadline, but we do not install, so the main action is referring a partner installer.",
+      "department": "technical",
+      "sentiment": "neutral",
+      "summary": "Wants the condominium's burned-out garage lighting fixed by the weekend and asks whether Horizonte installs or only sells.",
+      "customer_id": "C009",
+      "fields": {
+        "company": "Condomínio Residencial Parque das Flores",
+        "contact_name": "Cláudia",
+        "contact": "(19) 99230-7781",
+        "cnpj": "14.590.227/0001-86",
+        "deadline": "By the weekend (2026-12-19/20)",
+        "delivery_address": null,
+        "referenced_documents": [],
+        "amount_mentioned": null
+      },
+      "items": [],
+      "alerts": [
+        "We do not install or make site visits; refer a partner installer.",
+        "Customer has cash payment terms.",
+        "Minimum order for delivery is R$ 300; Saturday is pickup counter only, 8 am to noon."
+      ],
+      "next_step": "Explain that we do not install and refer a partner installer. Offer to quote the replacement fixtures once she knows the type and quantity.",
+      "suggested_reply": "Good morning, Cláudia! We only sell. We don't do installations or site visits, but we can refer you to one of our partner installers. I'll check who is available and send you a contact shortly. If you can tell us the type and number of light fittings in the garage (or send a photo), we'll put together a quote for the materials. Just so you know, delivery has a R$ 300 minimum, and on Saturdays we're open 8 am to noon for counter pickup only. The Horizonte team",
+      "confidence": 0.85
+    },
+    "model": "claude-opus-5-5",
+    "ms": 5728,
+    "usage": {
+      "input": 131,
+      "output": 587,
+      "cacheRead": 6522,
+      "cacheWrite": 0
+    },
+    "triagedAt": "2026-12-18T04:07:40.915Z",
+    "lang": "en"
+  },
+  "M12": {
+    "record": {
+      "category": "order",
+      "category_reason": "The customer sent purchase order OC 5531 with items, quantities and a delivery address.",
+      "priority": "medium",
+      "priority_reason": "Regular B-tier restock order with no stated deadline, but one item is out of stock.",
+      "department": "sales",
+      "sentiment": "neutral",
+      "summary": "Wants purchase order OC 5531 (tapes, 4x2 boxes, 3/4\" and 1\" conduit, switches) delivered to the Hortolândia warehouse on usual terms.",
+      "customer_id": "C007",
+      "fields": {
+        "company": "Depósito Santa Rita Materiais de Construção Ltda",
+        "contact_name": "Gilberto",
+        "contact": "gilberto@depsantarita.com.br",
+        "cnpj": "22.187.649/0001-13",
+        "deadline": null,
+        "delivery_address": "Av. Olívio Franceschini, 1200, Hortolândia",
+        "referenced_documents": [
+          "OC 5531"
+        ],
+        "amount_mentioned": null
+      },
+      "items": [
+        {
+          "as_written": "50 insulating tapes 20 m",
+          "sku": "FITA-ISOL-20",
+          "quantity": 50,
+          "unit": "piece"
+        },
+        {
+          "as_written": "300 4x2 boxes",
+          "sku": "CX-4X2",
+          "quantity": 300,
+          "unit": "piece"
+        },
+        {
+          "as_written": "20 rolls corrugated conduit 3/4",
+          "sku": "ELD-CORR-3/4",
+          "quantity": 20,
+          "unit": "50 m roll"
+        },
+        {
+          "as_written": "10 rolls corrugated conduit 1\"",
+          "sku": "ELD-CORR-1",
+          "quantity": 10,
+          "unit": "50 m roll"
+        },
+        {
+          "as_written": "200 white single switches",
+          "sku": "INT-SIMP-BR",
+          "quantity": 200,
+          "unit": "piece"
+        }
+      ],
+      "alerts": [
+        "ELD-CORR-1 (1\" corrugated conduit) has zero stock; the 10 rolls requested cannot be supplied now.",
+        "The other items are in stock (estimated order value about R$4,885 without the 1\" conduit), above the R$300 delivery minimum.",
+        "Customer has no open or overdue invoices; 28-day terms apply."
+      ],
+      "next_step": "Enter OC 5531 in the ERP for the in-stock items and schedule delivery to Hortolândia within 2 business days. Check with purchasing for a restock date on the 1\" conduit and ask Gilberto whether to ship partially.",
+      "suggested_reply": "Hi Gilberto,\n\nThanks for purchase order OC 5531. The insulating tapes, 4x2 boxes, 3/4\" conduit and white single switches are in stock. We can deliver them to your Hortolândia warehouse within 2 business days, on your usual 28-day terms.\n\nThe 1\" corrugated conduit (10 rolls) is out of stock at the moment. We're checking the restock date with our purchasing team and will get back to you.\n\nShould we send the available items now and the 1\" conduit later? Or would you rather wait and receive everything together?\n\nBest regards,\nThe Horizonte team",
+      "confidence": 0.93
+    },
+    "model": "claude-opus-5-5",
+    "ms": 8432,
+    "usage": {
+      "input": 226,
+      "output": 1017,
+      "cacheRead": 6522,
+      "cacheWrite": 0
+    },
+    "triagedAt": "2026-12-18T04:07:44.459Z",
+    "lang": "en"
+  },
+  "M13": {
+    "record": {
+      "category": "quote",
+      "category_reason": "A prospective customer is requesting a price quote for cables, SPDs and string boxes.",
+      "priority": "medium",
+      "priority_reason": "New B2B prospect with a mid-sized request and no stated deadline.",
+      "department": "quotes",
+      "sentiment": "neutral",
+      "summary": "Wants a quote for 30 rolls of 6 mm² solar cable, 40 SPDs 275 V and 20 string boxes, and asks whether we deliver to Indaiatuba.",
+      "customer_id": null,
+      "fields": {
+        "company": "Solaris Energia",
+        "contact_name": "Juliana Prado",
+        "contact": "compras@solarisenergia.com.br",
+        "cnpj": "45.871.230/0001-09",
+        "deadline": null,
+        "delivery_address": "Indaiatuba, SP",
+        "referenced_documents": [],
+        "amount_mentioned": null
+      },
+      "items": [
+        {
+          "as_written": "30 rolls of 6 mm² solar cable (red and black)",
+          "sku": null,
+          "quantity": 30,
+          "unit": "roll"
+        },
+        {
+          "as_written": "40 SPDs 275 V",
+          "sku": "DPS-275-20",
+          "quantity": 40,
+          "unit": "piece"
+        },
+        {
+          "as_written": "20 string boxes",
+          "sku": null,
+          "quantity": 20,
+          "unit": "piece"
+        }
+      ],
+      "alerts": [
+        "Sender is not a registered customer; an account needs CNPJ, articles of incorporation and two trade references.",
+        "Solar (PV) cable has no catalog match; the closest item is CAB-FLEX-6-PT (black only, 30 rolls in stock), and there is no red 6 mm².",
+        "String boxes have no catalog match.",
+        "Indaiatuba is not in the listed own-fleet delivery area.",
+        "SPD 275 V (DPS-275-20) has 150 in stock, enough for 40."
+      ],
+      "next_step": "Quotes should price the SPDs, check with technical support whether the flexible 6 mm² cable is a suitable alternative to solar cable, and confirm with logistics whether delivery to Indaiatuba is possible. Send the account-opening requirements.",
+      "suggested_reply": "Hi Juliana,\n\nThanks for reaching out to Horizonte!\n\nWe can quote the 40 SPDs 275 V 20 kA, and we have them in stock. We don't carry dedicated solar cable or string boxes in our catalog. We do have 6 mm² 750 V flexible cable in black. We'll check with our technical team whether it suits your application.\n\nOur own delivery fleet covers Campinas and nearby cities. We'll check with logistics about Indaiatuba and get back to you.\n\nTo open your account, we'll need your CNPJ (which we have), your articles of incorporation and two trade references. Our finance team will then review them and set your payment terms.\n\nWe'll send the quote shortly.\n\nThe Horizonte team",
+      "confidence": 0.85
+    },
+    "model": "claude-opus-5-5",
+    "ms": 8607,
+    "usage": {
+      "input": 189,
+      "output": 950,
+      "cacheRead": 6522,
+      "cacheWrite": 0
+    },
+    "triagedAt": "2026-12-18T04:07:45.493Z",
+    "lang": "en"
+  },
+  "M14": {
+    "record": {
+      "category": "billing",
+      "category_reason": "The customer disputes a collection notice, saying overdue invoice NF 87650 was already paid by bank transfer.",
+      "priority": "high",
+      "priority_reason": "Customer reports a payment that ERP still shows as overdue, and order PV-24877 (R$8,340.00) is held because of it.",
+      "department": "finance",
+      "sentiment": "neutral",
+      "summary": "Wants Horizonte to record the Dec 5 bank transfer for NF 87650, confirm the update and stop the collection notice.",
+      "customer_id": "C003",
+      "fields": {
+        "company": "Pedra Forte Construções Ltda",
+        "contact_name": "Silvia Rocha",
+        "contact": "financeiro@pedraforte.com.br",
+        "cnpj": "33.716.420/0001-91",
+        "deadline": null,
+        "delivery_address": null,
+        "referenced_documents": [
+          "NF 87650",
+          "PV-24877"
+        ],
+        "amount_mentioned": null
+      },
+      "items": [],
+      "alerts": [
+        "ERP shows NF 87650 (R$6,212.40, due 2026-11-28) as overdue, which conflicts with the customer's claim of payment on Dec 5.",
+        "Order PV-24877 (R$8,340.00) is held by finance because of overdue NF 87650.",
+        "The customer says a transfer receipt is attached; finance needs to check it against the bank statement."
+      ],
+      "next_step": "Finance should check the attached receipt against the bank statement and update NF 87650 in the ERP if the payment is confirmed. If it is, release held order PV-24877 and confirm with Silvia.",
+      "suggested_reply": "Hello Silvia,\n\nThank you for letting us know and for sending the receipt.\n\nOur finance team will check the Dec 5 transfer against our bank records and update NF 87650. We will confirm with you as soon as this is done. We will also let you know about order PV-24877, which is on hold until the invoice is cleared.\n\nSorry for the inconvenience.\n\nBest regards,\nThe Horizonte team",
+      "confidence": 0.95
+    },
+    "model": "claude-opus-5-5",
+    "ms": 7177,
+    "usage": {
+      "input": 176,
+      "output": 666,
+      "cacheRead": 6522,
+      "cacheWrite": 0
+    },
+    "triagedAt": "2026-12-18T04:07:44.143Z",
+    "lang": "en"
+  },
+  "M15": {
+    "record": {
+      "category": "other",
+      "category_reason": "The sender is only asking about Saturday opening hours.",
+      "priority": "low",
+      "priority_reason": "Simple hours question from an unregistered number, with no order or deadline involved.",
+      "department": "sales",
+      "sentiment": "neutral",
+      "summary": "Wants to know if the store is open on Saturday.",
+      "customer_id": null,
+      "fields": {
+        "company": null,
+        "contact_name": null,
+        "contact": "(19) 98102-3394",
+        "cnpj": null,
+        "deadline": null,
+        "delivery_address": null,
+        "referenced_documents": [],
+        "amount_mentioned": null
+      },
+      "items": [],
+      "alerts": [
+        "Sender's phone number does not match any registered customer."
+      ],
+      "next_step": "Reply with the Saturday hours (8 am to noon, pickup counter only). Mention that we sell only to companies and professionals.",
+      "suggested_reply": "Hi! Yes, we're open Saturday from 8 am to noon, pickup counter only. On weekdays we're open 7:30 am to 6 pm. Just so you know, we sell to companies (with a CNPJ) and registered electricians. Need anything? Just let us know!\n\nThe Horizonte team",
+      "confidence": 0.95
+    },
+    "model": "claude-opus-5-5",
+    "ms": 4550,
+    "usage": {
+      "input": 80,
+      "output": 385,
+      "cacheRead": 6522,
+      "cacheWrite": 0
+    },
+    "triagedAt": "2026-12-18T04:07:45.487Z",
+    "lang": "en"
+  },
+  "M16": {
+    "record": {
+      "category": "technical_question",
+      "category_reason": "The customer is requesting product technical documentation (datasheet and Inmetro certificate) for a delivered cable.",
+      "priority": "high",
+      "priority_reason": "A-tier customer needs documents today for site inspectors.",
+      "department": "technical",
+      "sentiment": "neutral",
+      "summary": "Wants the datasheet and Inmetro certificate for the 10 mm² flexible cable delivered in order PV-24702, today, for site inspectors at Residencial Bosque.",
+      "customer_id": "C004",
+      "fields": {
+        "company": "MRZ Incorporadora S.A.",
+        "contact_name": "Patrícia Moreira",
+        "contact": "suprimentos@mrz-incorporadora.com.br",
+        "cnpj": "12.904.633/0001-45",
+        "deadline": "2026-12-18 (today)",
+        "delivery_address": null,
+        "referenced_documents": [
+          "PV-24702"
+        ],
+        "amount_mentioned": null
+      },
+      "items": [
+        {
+          "as_written": "10 mm² flexible cable",
+          "sku": "CAB-FLEX-10-PT",
+          "quantity": null,
+          "unit": null
+        }
+      ],
+      "alerts": [
+        "Cable brand/batch in PV-24702 should be confirmed so the certificate matches the delivered product."
+      ],
+      "next_step": "Forward to technical support to pull the datasheet and Inmetro certificate for the 10 mm² cable batch delivered in PV-24702 and send them to Patrícia today if possible.",
+      "suggested_reply": "Hi Patrícia,\n\nThanks for your message. We've passed your request to our technical support team so they can gather the datasheet and Inmetro certificate for the 10 mm² flexible cable delivered in order PV-24702 for Residencial Bosque.\n\nWe know the inspectors need these today, and we'll get back to you as soon as possible with the documents or an update.\n\nBest regards,\nThe Horizonte team",
+      "confidence": 0.9
+    },
+    "model": "claude-opus-5-5",
+    "ms": 5306,
+    "usage": {
+      "input": 168,
+      "output": 627,
+      "cacheRead": 6522,
+      "cacheWrite": 0
+    },
+    "triagedAt": "2026-12-18T04:07:49.469Z",
+    "lang": "en"
+  },
+  "M17": {
+    "record": {
+      "category": "return_exchange",
+      "category_reason": "Customer reports two defective 32 A breakers from a recent delivery and asks how to proceed.",
+      "priority": "medium",
+      "priority_reason": "B-tier retailer with two defective breakers already causing complaints from his own customer; a safety issue but low value.",
+      "department": "after_sales",
+      "sentiment": "negative",
+      "summary": "Wants to know how to handle 2 defective 32 A breakers (not tripping) from last week's delivery PV-24885.",
+      "customer_id": "C005",
+      "fields": {
+        "company": "Casa do Eletricista Sousas Ltda",
+        "contact_name": "Valdir",
+        "contact": "(19) 99654-1123",
+        "cnpj": "08.331.572/0001-30",
+        "deadline": null,
+        "delivery_address": null,
+        "referenced_documents": [
+          "PV-24885",
+          "NF 88301"
+        ],
+        "amount_mentioned": null
+      },
+      "items": [
+        {
+          "as_written": "32a breakers",
+          "sku": "DJ-MONO-32",
+          "quantity": 2,
+          "unit": "piece"
+        }
+      ],
+      "alerts": [
+        "The breakers likely came from order PV-24885 (NF 88301, delivered), which included a restock of 32 A breakers. Confirm this against the order.",
+        "The breakers may be in use at an end customer's site, and breakers that won't trip are a safety risk.",
+        "DJ-MONO-32 has 260 units in stock, so replacements are available once the defect is confirmed."
+      ],
+      "next_step": "Open a warranty case for 2x DJ-MONO-32 under PV-24885/NF 88301 and schedule a pickup in Sousas for inspection. Advise Valdir that the units should not stay installed.",
+      "suggested_reply": "Hi Valdir, sorry about that! Breakers that won't trip shouldn't stay in use, so please ask your customer to take them out of service. These fall under the manufacturer's warranty. We'll pick up the 2 breakers for inspection, and once the defect is confirmed we'll replace them within 5 business days. Can you confirm they came from last week's order (NF 88301)? Let us know the best time for pickup and we'll schedule it. The Horizonte team",
+      "confidence": 0.88
+    },
+    "model": "claude-opus-5-5",
+    "ms": 6587,
+    "usage": {
+      "input": 108,
+      "output": 704,
+      "cacheRead": 6522,
+      "cacheWrite": 0
+    },
+    "triagedAt": "2026-12-18T04:07:51.067Z",
+    "lang": "en"
+  },
+  "M18": {
+    "record": {
+      "category": "other",
+      "category_reason": "The sender is asking to open a new customer account and about payment terms, which falls under account opening.",
+      "priority": "medium",
+      "priority_reason": "Unregistered prospect with a potential monthly volume of about R$40,000, which would make it a top-tier account, but there is no urgent deadline.",
+      "department": "finance",
+      "sentiment": "positive",
+      "summary": "Wants to open a customer account and learn the available payment terms; new builder from Americana with about R$40k per month in electrical materials.",
+      "customer_id": null,
+      "fields": {
+        "company": "Construtora Beira-Rio",
+        "contact_name": "Rogério Antunes",
+        "contact": "adm@construtorabeirario.com.br",
+        "cnpj": null,
+        "deadline": null,
+        "delivery_address": null,
+        "referenced_documents": [],
+        "amount_mentioned": "R$ 40,000 monthly"
+      },
+      "items": [],
+      "alerts": [
+        "Sender is not a registered customer.",
+        "Americana is outside our own-fleet delivery area (Campinas, Valinhos, Sumaré, Hortolândia, Paulínia, Sousas).",
+        "No CNPJ was provided yet."
+      ],
+      "next_step": "Send the account-opening requirements (CNPJ, articles of incorporation, two trade references) and forward the lead to finance for terms review. Alert sales to the high-volume prospect and check with logistics how deliveries to Americana would work.",
+      "suggested_reply": "Hello Rogério,\n\nThank you for reaching out. We'd be glad to have Construtora Beira-Rio as a customer.\n\nTo open your account, please send us:\n- Your CNPJ\n- Your articles of incorporation\n- Two trade references\n\nOnce we receive these, our finance team will review them and set your payment terms. Terms are usually 28 days, but the final decision is theirs after the review.\n\nOur own delivery fleet covers Campinas and nearby cities. We'll check with our logistics team how we can serve your sites in Americana and get back to you.\n\nBest regards,\nThe Horizonte team",
+      "confidence": 0.88
+    },
+    "model": "claude-opus-5-5",
+    "ms": 6080,
+    "usage": {
+      "input": 174,
+      "output": 688,
+      "cacheRead": 6522,
+      "cacheWrite": 0
+    },
+    "triagedAt": "2026-12-18T04:07:51.585Z",
+    "lang": "en"
+  },
+  "M19": {
+    "record": {
+      "category": "order",
+      "category_reason": "The customer wants to buy 4 specific contactors for same-day pickup.",
+      "priority": "high",
+      "priority_reason": "A-tier factory customer with a press down, asking for pickup today.",
+      "department": "sales",
+      "sentiment": "neutral",
+      "summary": "Wants 4 three-pole 25 A contactors with 220 V coil for pickup today because a press is down; only 3 in stock.",
+      "customer_id": "C008",
+      "fields": {
+        "company": "Metalúrgica Taquaral Ltda",
+        "contact_name": "Sérgio Kato",
+        "contact": "manutencao@metaltaquaral.com.br",
+        "cnpj": "05.762.318/0001-54",
+        "deadline": "Today (2026-12-18)",
+        "delivery_address": null,
+        "referenced_documents": [],
+        "amount_mentioned": null
+      },
+      "items": [
+        {
+          "as_written": "4 three-pole 25 A contactors with a 220 V coil",
+          "sku": "CT-25-220",
+          "quantity": 4,
+          "unit": "piece"
+        }
+      ],
+      "alerts": [
+        "Insufficient stock: only 3 units of CT-25-220 available against 4 requested.",
+        "Customer has no open or overdue invoices; no finance hold."
+      ],
+      "next_step": "Reserve the 3 CT-25-220 units at the pickup counter right away, confirm with Sérgio whether he wants the 3 now, and check with purchasing when the 4th unit can arrive.",
+      "suggested_reply": "Hi Sérgio,\n\nSorry to hear about the press. We have 3 three-pole 25 A contactors with 220 V coil (CT-25-220) in stock right now, not 4. We're setting all 3 aside for you, so your team can pick them up at our counter today. We're open until 6 pm.\n\nFor the 4th unit, we're checking with purchasing when we can get more. We'll get back to you as soon as we know.\n\nPlease confirm that you want the 3 units and let us know who is coming to collect them.\n\nThe Horizonte team",
+      "confidence": 0.93
+    },
+    "model": "claude-opus-5-5",
+    "ms": 5959,
+    "usage": {
+      "input": 147,
+      "output": 663,
+      "cacheRead": 6522,
+      "cacheWrite": 0
+    },
+    "triagedAt": "2026-12-18T04:07:51.482Z",
+    "lang": "en"
+  },
+  "M20": {
+    "record": {
+      "category": "billing",
+      "category_reason": "Customer reports having paid the Pix for an existing order and wants payment confirmation before pickup.",
+      "priority": "medium",
+      "priority_reason": "Small cash order from a C-tier installer, but he is waiting on confirmation to pick up today.",
+      "department": "finance",
+      "sentiment": "neutral",
+      "summary": "Wants confirmation that his R$1,250 Pix for order PV-24910 was received so he can pick it up.",
+      "customer_id": "C010",
+      "fields": {
+        "company": "RJ Instalações Elétricas (Ricardo Jesus)",
+        "contact_name": "Ricardo Jesus",
+        "contact": "(19) 99107-6654",
+        "cnpj": "38.442.915/0001-20",
+        "deadline": null,
+        "delivery_address": null,
+        "referenced_documents": [
+          "PV-24910"
+        ],
+        "amount_mentioned": "R$1,250.00"
+      },
+      "items": [],
+      "alerts": [
+        "Order PV-24910 (R$1,250.00) is still marked as waiting for Pix payment confirmation in the ERP.",
+        "Customer is on cash (Pix) terms, so the order cannot be released until finance confirms the payment."
+      ],
+      "next_step": "Ask finance to confirm receipt of the R$1,250 Pix for PV-24910, then release the order for counter pickup and let Ricardo know.",
+      "suggested_reply": "Hi Ricardo! Thanks for sending it. I'm checking with our finance team to confirm the R$1,250 Pix for order PV-24910. As soon as it's confirmed, I'll let you know here so you can come pick it up. If you have the Pix receipt, send it over and it'll speed things up. The Horizonte team",
+      "confidence": 0.9
+    },
+    "model": "claude-opus-5-5",
+    "ms": 5601,
+    "usage": {
+      "input": 103,
+      "output": 556,
+      "cacheRead": 6522,
+      "cacheWrite": 0
+    },
+    "triagedAt": "2026-12-18T04:07:55.088Z",
+    "lang": "en"
+  },
+  "M21": {
+    "record": {
+      "category": "other",
+      "category_reason": "The message is a compliment confirming a complete delivery, with no request.",
+      "priority": "low",
+      "priority_reason": "Thank-you note from an A-tier customer with no action required.",
+      "department": "logistics",
+      "sentiment": "positive",
+      "summary": "Customer thanks the team for the complete and quick delivery of PV-24871 to the Residencial Ipês site.",
+      "customer_id": "C001",
+      "fields": {
+        "company": "Construtora Vale Verde Ltda",
+        "contact_name": "Marcos Tadeu",
+        "contact": "marcos.tadeu@valeverde-construtora.com.br",
+        "cnpj": "41.208.375/0001-62",
+        "deadline": null,
+        "delivery_address": null,
+        "referenced_documents": [
+          "PV-24871"
+        ],
+        "amount_mentioned": null
+      },
+      "items": [],
+      "alerts": [],
+      "next_step": "Pass the compliment on to the logistics team and driver, and send a short thank-you reply.",
+      "suggested_reply": "Hi Marcos,\n\nThanks so much for letting us know! Glad PV-24871 arrived complete at Residencial Ipês. We'll pass your thanks on to the driver and the logistics team.\n\nIf you need anything else for the site, just let us know.\n\nThe Horizonte team",
+      "confidence": 0.95
+    },
+    "model": "claude-opus-5-5",
+    "ms": 3977,
+    "usage": {
+      "input": 143,
+      "output": 426,
+      "cacheRead": 6522,
+      "cacheWrite": 0
+    },
+    "triagedAt": "2026-12-18T04:07:55.065Z",
+    "lang": "en"
+  },
+  "M22": {
+    "record": {
+      "category": "return_exchange",
+      "category_reason": "The sender wants to exchange a leftover 20 A outlet for a 10 A one.",
+      "priority": "low",
+      "priority_reason": "Unregistered end consumer, single low-value item, no deadline.",
+      "department": "after_sales",
+      "sentiment": "neutral",
+      "summary": "Wants to exchange a leftover 20 A outlet bought through her electrician for a 10 A outlet.",
+      "customer_id": null,
+      "fields": {
+        "company": null,
+        "contact_name": "Ana Beatriz Souza",
+        "contact": "ana.beatriz.souza@hotmail.com",
+        "cnpj": null,
+        "deadline": null,
+        "delivery_address": "Campinas (no full address)",
+        "referenced_documents": [],
+        "amount_mentioned": null
+      },
+      "items": [
+        {
+          "as_written": "20 A outlet",
+          "sku": "TOM-20-BR",
+          "quantity": 1,
+          "unit": "piece"
+        },
+        {
+          "as_written": "10 A one",
+          "sku": "TOM-10-BR",
+          "quantity": 1,
+          "unit": "piece"
+        }
+      ],
+      "alerts": [
+        "Sender is not a registered customer; appears to be an end consumer, and we do not sell retail to consumers.",
+        "The purchase was made through her electrician, so the invoice is likely in the electrician's or their company's name.",
+        "A change-of-mind exchange is only accepted up to 7 days after delivery, with the invoice, unused and in the original packaging."
+      ],
+      "next_step": "Ask for the invoice number or the electrician's name or company to identify the purchase. Then check whether the exchange is within the 7-day change-of-mind window, and suggest the exchange be done through the electrician.",
+      "suggested_reply": "Hi Ana Beatriz,\n\nThanks for getting in touch. Since the purchase was made through your electrician, the exchange needs to go through the customer who bought it.\n\nFor a change-of-mind exchange, we accept items up to 7 days after delivery. The item must be unused, in its original packaging, and come with the invoice.\n\nCould you send us the invoice number, or your electrician's name or company? We'll find the purchase and let you know how to proceed.\n\nBest regards,\nThe Horizonte team",
+      "confidence": 0.85
+    },
+    "model": "claude-opus-5-5",
+    "ms": 6405,
+    "usage": {
+      "input": 136,
+      "output": 718,
+      "cacheRead": 6522,
+      "cacheWrite": 0
+    },
+    "triagedAt": "2026-12-18T04:07:57.906Z",
+    "lang": "en"
+  },
+  "M23": {
+    "record": {
+      "category": "quote",
+      "category_reason": "The customer is negotiating the price on an existing quote, COT-1187, before closing the order.",
+      "priority": "high",
+      "priority_reason": "A-tier customer with a competing offer 8% lower who wants to close 40 rolls today.",
+      "department": "sales",
+      "sentiment": "neutral",
+      "summary": "Wants a better price on 4 mm² cable in quote COT-1187 to match a competitor offer 8% lower, and would close 40 rolls today.",
+      "customer_id": "C002",
+      "fields": {
+        "company": "Alicerce Engenharia e Obras Ltda",
+        "contact_name": "Fábio Nunes",
+        "contact": "fabio@alicerceeng.com.br",
+        "cnpj": "27.553.901/0001-08",
+        "deadline": "2026-12-18 (today)",
+        "delivery_address": null,
+        "referenced_documents": [
+          "COT-1187"
+        ],
+        "amount_mentioned": "8% lower competitor offer"
+      },
+      "items": [
+        {
+          "as_written": "4 mm² cable",
+          "sku": "CAB-FLEX-4-PT",
+          "quantity": 40,
+          "unit": "100 m roll"
+        }
+      ],
+      "alerts": [
+        "Price discounts depend on the sales team. At list price, 40 rolls come to about R$12,760, below the R$20,000 threshold for a manager-negotiated discount.",
+        "Stock of CAB-FLEX-4-PT is 48 rolls, so the 40 requested are covered.",
+        "The colour was not specified. The catalog only has black 4 mm² cable.",
+        "The customer's account is in good standing: NF 88230 is open and not yet due (2027-01-09)."
+      ],
+      "next_step": "Pass this to a salesperson today to decide whether a price adjustment on the 4 mm² cable in COT-1187 is possible, then reply to Fábio quickly to close the deal.",
+      "suggested_reply": "Hi Fábio,\n\nThanks for coming back to us on COT-1187 and for being upfront about the other offer.\n\nWe have the 40 rolls of 4 mm² cable in stock. I'm checking with our sales team on how close we can get to that price, and we'll get back to you today so you can close it.\n\nOne quick check: is black cable OK for you?\n\nBest regards,\nThe Horizonte team",
+      "confidence": 0.9
+    },
+    "model": "claude-opus-5-5",
+    "ms": 6975,
+    "usage": {
+      "input": 145,
+      "output": 746,
+      "cacheRead": 6522,
+      "cacheWrite": 0
+    },
+    "triagedAt": "2026-12-18T04:07:58.580Z",
+    "lang": "en"
+  },
+  "M24": {
+    "record": {
+      "category": "order",
+      "category_reason": "The customer is asking for a stock update on an item he wants to buy (1\" corrugated conduit) for his own customer.",
+      "priority": "medium",
+      "priority_reason": "B-tier retailer with an end customer waiting since last week, and the item is out of stock.",
+      "department": "sales",
+      "sentiment": "neutral",
+      "summary": "Wants to know if the 1\" corrugated conduit is back in stock, because his own customer has been waiting since last week.",
+      "customer_id": "C007",
+      "fields": {
+        "company": "Depósito Santa Rita Materiais de Construção Ltda",
+        "contact_name": "Gilberto",
+        "contact": "(19) 99340-8812",
+        "cnpj": "22.187.649/0001-13",
+        "deadline": null,
+        "delivery_address": null,
+        "referenced_documents": [],
+        "amount_mentioned": null
+      },
+      "items": [
+        {
+          "as_written": "one-inch conduit",
+          "sku": "ELD-CORR-1",
+          "quantity": null,
+          "unit": "50 m roll"
+        }
+      ],
+      "alerts": [
+        "ELD-CORR-1 (1\" corrugated conduit) has zero stock.",
+        "No quantity was given, and there is no open order for this item in the ERP."
+      ],
+      "next_step": "Check with purchasing for the restock date of ELD-CORR-1 and ask Gilberto how many rolls he needs. Reply to him with an ETA once purchasing confirms.",
+      "suggested_reply": "Hi Gilberto! The 1\" conduit hasn't come in yet. Our stock is still at zero. I'm checking the arrival date with purchasing and will get back to you soon. How many rolls do you need? That way I can reserve them as soon as they arrive.",
+      "confidence": 0.85
+    },
+    "model": "claude-opus-5-5",
+    "ms": 5146,
+    "usage": {
+      "input": 128,
+      "output": 554,
+      "cacheRead": 6522,
+      "cacheWrite": 0
+    },
+    "triagedAt": "2026-12-18T04:08:00.231Z",
+    "lang": "en"
+  }
+}

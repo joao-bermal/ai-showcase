@@ -4,17 +4,19 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 import { COMPANY } from '@/data/horizonte';
+import { LangToggle, useLang } from '@/lib/i18n';
 import { useTriageStore } from '@/lib/store';
 
 const LINKS = [
-  { href: '/triage', label: 'Fila' },
-  { href: '/triage/nova', label: 'Cole sua mensagem' },
-  { href: '/triage/painel', label: 'Painel' },
+  { href: '/triage', label: { pt: 'Fila', en: 'Queue' } },
+  { href: '/triage/nova', label: { pt: 'Cole sua mensagem', en: 'Paste your message' } },
+  { href: '/triage/painel', label: { pt: 'Painel', en: 'Dashboard' } },
 ];
 
 export function TriageNav() {
   const pathname = usePathname();
   const { reset } = useTriageStore();
+  const { t } = useLang();
 
   return (
     <header className="border-b border-stone-200 bg-white">
@@ -24,23 +26,24 @@ export function TriageNav() {
         </Link>
         <nav className="flex gap-1 text-sm">
           {LINKS.map((l) => {
-            const active = l.href === '/triage' ? pathname === '/triage' || /^\/triage\/M|^\/triage\/X/.test(pathname) : pathname.startsWith(l.href);
+            const active = l.href === '/triage' ? pathname === '/triage' || /^\/triage\/[MX]/.test(pathname) : pathname.startsWith(l.href);
             return (
               <Link key={l.href} href={l.href} className={`rounded-lg px-3 py-1.5 ${active ? 'bg-stone-900 text-white' : 'text-stone-600 hover:bg-stone-100'}`}>
-                {l.label}
+                {t(l.label)}
               </Link>
             );
           })}
         </nav>
         <div className="ml-auto flex items-center gap-3 text-xs text-stone-500">
-          <span className="hidden sm:inline">Dados fictícios · envio simulado</span>
+          <span className="hidden md:inline">{t({ pt: 'Dados fictícios · envio simulado', en: 'Fictional data · sending is simulated' })}</span>
+          <LangToggle />
           <button
             onClick={() => {
-              if (confirm('Restaurar a demo? Suas aprovações, edições e mensagens coladas serão apagadas deste navegador.')) reset();
+              if (confirm(t({ pt: 'Restaurar a demo? Suas aprovações, edições e mensagens coladas serão apagadas deste navegador.', en: 'Restore the demo? Your approvals, edits and pasted messages will be cleared from this browser.' }))) reset();
             }}
             className="rounded-lg border border-stone-300 px-2.5 py-1 hover:bg-stone-50"
           >
-            Restaurar demo
+            {t({ pt: 'Restaurar demo', en: 'Restore demo' })}
           </button>
         </div>
       </div>

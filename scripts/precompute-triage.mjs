@@ -1,17 +1,18 @@
 // Runs the live triage route once for every seeded message and saves the results to
 // src/data/triaged.json, so opening the demo costs nothing and loads instantly.
 //
-// Usage: start the app (npm run dev), then: npm run precompute [-- M03 M07 ...]
+// Usage: start the app (npm run dev), then: npm run precompute -- pt|en [M03 M07 ...]
 // With message ids, only those are re-run and merged into the existing file.
 
 import { readFile, writeFile } from 'node:fs/promises';
 
 const BASE = process.env.SHOWCASE_URL ?? 'http://localhost:3000';
-const OUT = 'src/data/triaged.json';
-const only = process.argv.slice(2);
+const [lang = 'pt', ...only] = process.argv.slice(2);
+if (lang !== 'pt' && lang !== 'en') throw new Error('First argument must be pt or en');
+const OUT = `src/data/triaged.${lang}.json`;
 
 // The seeded messages live in a TypeScript module; the dev server exposes them as JSON.
-const res = await fetch(`${BASE}/api/seed-messages`);
+const res = await fetch(`${BASE}/api/seed-messages?lang=${lang}`);
 if (!res.ok) throw new Error(`Could not load seeded messages (${res.status}). Is the dev server running?`);
 const messages = (await res.json()).filter((m) => !only.length || only.includes(m.id));
 
@@ -31,7 +32,7 @@ async function worker() {
     const r = await fetch(`${BASE}/api/triage`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify(m),
+      body: JSON.stringify({ ...m, lang }),
     });
     const data = await r.json();
     if (!r.ok) {

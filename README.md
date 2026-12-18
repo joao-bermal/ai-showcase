@@ -1,6 +1,6 @@
 # AI showcase
 
-Internal showcase of AI demos for small and mid-sized Brazilian companies, built for brainstorming the consultancy offer. Every demo runs on the same fictional company, **Horizonte Materiais Elétricos**, a distributor of electrical materials in Campinas with invented customers, catalog, orders and invoices (`src/data/horizonte.ts`).
+Internal showcase of AI demos for small and mid-sized companies, built for brainstorming the consultancy offer. Fully bilingual (Portuguese and English, PT/EN toggle on every page). Every demo runs on the same fictional company, **Horizonte Materiais Elétricos**, a distributor of electrical materials in Campinas with invented customers, catalog, orders and invoices (`src/data/horizonte.ts`).
 
 ## Demos
 
@@ -14,10 +14,10 @@ Internal showcase of AI demos for small and mid-sized Brazilian companies, built
 
 ## Inbox triage
 
-- 24 realistic messages from WhatsApp, email and the website form (`MESSAGES` in `src/data/horizonte.ts`).
-- One Claude call per message (`src/lib/triage.ts`, model `claude-opus-5-5`, structured outputs). The fictional ERP (customers, open invoices, recent orders, catalog with stock) is in the cached system prompt, so the model can raise alerts such as an overdue invoice, an order held by finance or an item out of stock.
+- 24 realistic messages from WhatsApp, email and the website form, each written in Portuguese and English (`src/data/horizonte.ts`).
+- One Claude call per message (`src/lib/triage.ts`, model `claude-opus-5-5`, structured outputs), with instructions and ERP data in the selected language. The fictional ERP (customers, open invoices, recent orders, catalog with stock) is in the cached system prompt, so the model can raise alerts such as an overdue invoice, an order held by finance or an item out of stock.
 - Screens: queue with filters, detail with the original message next to the extracted fields (editable), ERP customer card, catalog matching, priority reason and the suggested reply with approve or forward; a dashboard; and a live "paste your message" mode.
-- Queue state (approvals, edits, pasted messages) is kept in the browser's localStorage. "Restaurar demo" clears it. Nothing is ever sent.
+- Queue state (approvals, edits, pasted messages) is kept in the browser's localStorage, per language. "Restaurar demo" clears it. Nothing is ever sent.
 
 ## Run locally
 
@@ -25,7 +25,8 @@ Internal showcase of AI demos for small and mid-sized Brazilian companies, built
 npm install
 cp .env.example .env.local      # set ANTHROPIC_API_KEY
 npm run dev                     # http://localhost:3000
-npm run precompute              # with the dev server running: triages the 24 seeded messages into src/data/triaged.json
+npm run precompute -- pt         # with the dev server running: triages the 24 seeded messages into src/data/triaged.pt.json
+npm run precompute -- en         # same in English, into src/data/triaged.en.json
 ```
 
 ## Hosted

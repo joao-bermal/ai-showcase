@@ -1,7 +1,9 @@
 // Output contract for the triage call. Enum values are English identifiers; the UI
-// maps them to Portuguese labels.
+// maps them to labels in the selected language.
 
 import type { Channel, DepartmentId } from '@/data/horizonte';
+
+import type { L, Lang } from './i18n-core';
 
 export const CATEGORIES = ['order', 'quote', 'complaint', 'billing', 'technical_question', 'return_exchange', 'other'] as const;
 export const PRIORITIES = ['high', 'medium', 'low'] as const;
@@ -12,23 +14,27 @@ export type Category = (typeof CATEGORIES)[number];
 export type Priority = (typeof PRIORITIES)[number];
 export type Sentiment = (typeof SENTIMENTS)[number];
 
-export const CATEGORY_LABELS: Record<Category, string> = {
-  order: 'Pedido',
-  quote: 'Cotação',
-  complaint: 'Reclamação',
-  billing: 'Cobrança / financeiro',
-  technical_question: 'Dúvida técnica',
-  return_exchange: 'Troca / devolução',
-  other: 'Outros',
+export const CATEGORY_LABELS: Record<Category, L> = {
+  order: { pt: 'Pedido', en: 'Order' },
+  quote: { pt: 'Cotação', en: 'Quote' },
+  complaint: { pt: 'Reclamação', en: 'Complaint' },
+  billing: { pt: 'Cobrança / financeiro', en: 'Billing' },
+  technical_question: { pt: 'Dúvida técnica', en: 'Technical question' },
+  return_exchange: { pt: 'Troca / devolução', en: 'Return / exchange' },
+  other: { pt: 'Outros', en: 'Other' },
 };
 
-export const PRIORITY_LABELS: Record<Priority, string> = { high: 'Alta', medium: 'Média', low: 'Baixa' };
+export const PRIORITY_LABELS: Record<Priority, L> = {
+  high: { pt: 'Alta', en: 'High' },
+  medium: { pt: 'Média', en: 'Medium' },
+  low: { pt: 'Baixa', en: 'Low' },
+};
 
-export const SENTIMENT_LABELS: Record<Sentiment, string> = {
-  positive: 'Positivo',
-  neutral: 'Neutro',
-  negative: 'Insatisfeito',
-  angry: 'Irritado',
+export const SENTIMENT_LABELS: Record<Sentiment, L> = {
+  positive: { pt: 'Positivo', en: 'Positive' },
+  neutral: { pt: 'Neutro', en: 'Neutral' },
+  negative: { pt: 'Insatisfeito', en: 'Unhappy' },
+  angry: { pt: 'Irritado', en: 'Angry' },
 };
 
 const str = { type: 'string' } as const;
@@ -123,13 +129,29 @@ export type TriageResult = {
   ms: number;
   usage: { input: number; output: number; cacheRead: number; cacheWrite: number };
   triagedAt: string;
+  lang?: Lang;
 };
 
 export type TriageInput = { channel: Channel; from: string; fromName: string; subject?: string; body: string; receivedAt: string };
 
+/** Removes em and en dashes (house style): a leading one is dropped, between digits it becomes "to", elsewhere a comma. */
+export function stripDashes<T>(value: T): T {
+  if (typeof value === 'string') {
+    return value
+      .replace(/(^|\n)[ \t]*[\u2013\u2014][ \t]*/g, '$1')
+      .replace(/(\d)\s*[\u2013\u2014]\s*(\d)/g, '$1 to $2')
+      .replace(/\s*[\u2013\u2014]\s*/g, ', ') as T;
+  }
+  if (Array.isArray(value)) return value.map(stripDashes) as T;
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, stripDashes(v)])) as T;
+  }
+  return value;
+}
+
 /** Structured outputs guarantee the shape; this guards the values the UI relies on. */
 export function checkTriageRecord(value: unknown): TriageRecord {
-  const r = value as TriageRecord;
+  const r = stripDashes(value) as TriageRecord;
   if (!r || typeof r !== 'object') throw new Error('triage record is not an object');
   if (!CATEGORIES.includes(r.category)) throw new Error(`unknown category ${r.category}`);
   if (!PRIORITIES.includes(r.priority)) throw new Error(`unknown priority ${r.priority}`);

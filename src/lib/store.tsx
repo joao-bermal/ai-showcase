@@ -1,23 +1,27 @@
 'use client';
 
 // Inbox state lives in the browser (localStorage): the seeded messages with their
-// precomputed triage, plus whatever the visitor pastes, edits, approves or forwards.
-// "Restore demo" clears it.
+// precomputed triage in each language, plus whatever the visitor pastes, edits, approves
+// or forwards. "Restore demo" clears it.
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 
 import type { DepartmentId, InboundMessage } from '@/data/horizonte';
-import { MESSAGES } from '@/data/horizonte';
-import seededTriage from '@/data/triaged.json';
+import { seededMessages } from '@/data/horizonte';
+import seededEn from '@/data/triaged.en.json';
+import seededPt from '@/data/triaged.pt.json';
+import type { L, Lang } from '@/lib/i18n-core';
 import type { TriageFields, TriageResult } from '@/lib/triage-schema';
+
+import { useLang } from './i18n';
 
 export type TicketStatus = 'new' | 'in_review' | 'answered' | 'forwarded';
 
-export const STATUS_LABELS: Record<TicketStatus, string> = {
-  new: 'Novo',
-  in_review: 'Em revisão',
-  answered: 'Respondido',
-  forwarded: 'Encaminhado',
+export const STATUS_LABELS: Record<TicketStatus, L> = {
+  new: { pt: 'Novo', en: 'New' },
+  in_review: { pt: 'Em revisão', en: 'In review' },
+  answered: { pt: 'Respondido', en: 'Answered' },
+  forwarded: { pt: 'Encaminhado', en: 'Forwarded' },
 };
 
 export type TicketState = {
@@ -33,14 +37,19 @@ export type TicketState = {
 export type Ticket = InboundMessage & { triage?: TriageResult; state: TicketState; custom?: boolean };
 
 type Persisted = {
-  custom: (InboundMessage & { triage?: TriageResult })[];
+  custom: InboundMessage[];
+  /** Keyed by `${lang}:${id}`. */
   triage: Record<string, TriageResult>;
+  /** Review state per language, keyed by `${lang}:${id}`, since replies are language specific. */
   states: Record<string, TicketState>;
 };
 
-const KEY = 'ai-showcase:triage:v1';
+const KEY = 'ai-showcase:triage:v2';
 const EMPTY: Persisted = { custom: [], triage: {}, states: {} };
-const SEEDED = seededTriage as Record<string, TriageResult>;
+const SEEDED: Record<Lang, Record<string, TriageResult>> = {
+  pt: seededPt as Record<string, TriageResult>,
+  en: seededEn as Record<string, TriageResult>,
+};
 
 type Store = {
   ready: boolean;
@@ -55,6 +64,7 @@ type Store = {
 const Ctx = createContext<Store | null>(null);
 
 export function TriageStoreProvider({ children }: { children: ReactNode }) {
+  const { lang } = useLang();
   const [data, setData] = useState<Persisted>(EMPTY);
   const [ready, setReady] = useState(false);
 
@@ -79,13 +89,14 @@ export function TriageStoreProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const tickets = useMemo<Ticket[]>(() => {
-    const base = [...MESSAGES.map((m) => ({ ...m, triage: SEEDED[m.id] })), ...data.custom.map((m) => ({ ...m, custom: true }))];
-    return base.map((m) => ({
+    const seeded = seededMessages(lang).map((m) => ({ ...m, triage: SEEDED[lang][m.id] }));
+    const custom = data.custom.map((m) => ({ ...m, custom: true, triage: undefined }));
+    return [...seeded, ...custom].map((m) => ({
       ...m,
-      triage: data.triage[m.id] ?? m.triage,
-      state: data.states[m.id] ?? { status: 'new' as const },
+      triage: data.triage[`${lang}:${m.id}`] ?? m.triage,
+      state: data.states[`${lang}:${m.id}`] ?? { status: 'new' as const },
     }));
-  }, [data]);
+  }, [data, lang]);
 
   const store = useMemo<Store>(
     () => ({
@@ -93,15 +104,19 @@ export function TriageStoreProvider({ children }: { children: ReactNode }) {
       tickets,
       get: (id) => tickets.find((t) => t.id === id),
       update: (id, patch) =>
-        save((d) => ({ ...d, states: { ...d.states, [id]: { ...(d.states[id] ?? { status: 'new' }), ...patch } } })),
-      setTriage: (id, triage) => save((d) => ({ ...d, triage: { ...d.triage, [id]: triage } })),
-      addMessage: (message, triage) => save((d) => ({ ...d, custom: [...d.custom, { ...message, triage }] })),
+        save((d) => {
+          const key = `${lang}:${id}`;
+          return { ...d, states: { ...d.states, [key]: { ...(d.states[key] ?? { status: 'new' }), ...patch } } };
+        }),
+      setTriage: (id, triage) => save((d) => ({ ...d, triage: { ...d.triage, [`${lang}:${id}`]: triage } })),
+      addMessage: (message, triage) =>
+        save((d) => ({ ...d, custom: [...d.custom, message], triage: { ...d.triage, [`${lang}:${message.id}`]: triage } })),
       reset: () => {
         localStorage.removeItem(KEY);
         setData(EMPTY);
       },
     }),
-    [ready, tickets, save],
+    [ready, tickets, save, lang],
   );
 
   return <Ctx.Provider value={store}>{children}</Ctx.Provider>;

@@ -1,17 +1,20 @@
+'use client';
+
 import type { ReactNode } from 'react';
 
 import type { Channel } from '@/data/horizonte';
 import { CHANNELS } from '@/data/horizonte';
+import { useLang } from '@/lib/i18n';
 import type { TicketStatus } from '@/lib/store';
 import { STATUS_LABELS } from '@/lib/store';
 import type { Category, Priority } from '@/lib/triage-schema';
 import { CATEGORY_LABELS, PRIORITY_LABELS } from '@/lib/triage-schema';
 
-export const brl = (n: number) => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+export const money = (n: number, locale: string) => n.toLocaleString(locale, { style: 'currency', currency: 'BRL' });
 
-export const time = (iso: string) => new Date(iso).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' });
+export const time = (iso: string, locale: string) => new Date(iso).toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' });
 
-export const dateBR = (isoDate: string) => isoDate.split('-').reverse().join('/');
+export const day = (isoDate: string, locale: string) => new Date(`${isoDate}T12:00:00-03:00`).toLocaleDateString(locale, { day: '2-digit', month: '2-digit', year: 'numeric' });
 
 const PRIORITY_STYLE: Record<Priority, string> = {
   high: 'bg-red-50 text-red-700 ring-red-200',
@@ -40,15 +43,27 @@ function Pill({ className, children }: { className: string; children: ReactNode 
   return <span className={`inline-flex items-center whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-inset ${className}`}>{children}</span>;
 }
 
-export const PriorityBadge = ({ value }: { value: Priority }) => <Pill className={PRIORITY_STYLE[value]}>{PRIORITY_LABELS[value]}</Pill>;
-export const CategoryBadge = ({ value }: { value: Category }) => <Pill className={CATEGORY_STYLE[value]}>{CATEGORY_LABELS[value]}</Pill>;
-export const StatusBadge = ({ value }: { value: TicketStatus }) => <Pill className={STATUS_STYLE[value]}>{STATUS_LABELS[value]}</Pill>;
+export function PriorityBadge({ value }: { value: Priority }) {
+  const { t } = useLang();
+  return <Pill className={PRIORITY_STYLE[value]}>{t(PRIORITY_LABELS[value])}</Pill>;
+}
+
+export function CategoryBadge({ value }: { value: Category }) {
+  const { t } = useLang();
+  return <Pill className={CATEGORY_STYLE[value]}>{t(CATEGORY_LABELS[value])}</Pill>;
+}
+
+export function StatusBadge({ value }: { value: TicketStatus }) {
+  const { t } = useLang();
+  return <Pill className={STATUS_STYLE[value]}>{t(STATUS_LABELS[value])}</Pill>;
+}
 
 export function ChannelIcon({ channel }: { channel: Channel }) {
+  const { t } = useLang();
   const style = { whatsapp: 'bg-green-600', email: 'bg-sky-600', form: 'bg-stone-600' }[channel];
   const letter = { whatsapp: 'W', email: '@', form: 'F' }[channel];
   return (
-    <span title={CHANNELS[channel]} className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold text-white ${style}`}>
+    <span title={t(CHANNELS[channel])} className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold text-white ${style}`}>
       {letter}
     </span>
   );

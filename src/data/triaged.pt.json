@@ -1,0 +1,1249 @@
+{
+  "M01": {
+    "record": {
+      "category": "order",
+      "category_reason": "Cliente lojista cadastrado envia pedido de reposição com itens e quantidades definidos.",
+      "priority": "medium",
+      "priority_reason": "Cliente curva B sem pendências, pedido simples com entrega pedida para segunda (21/12), dentro do prazo padrão.",
+      "department": "sales",
+      "sentiment": "positive",
+      "summary": "Valdir quer 5 rolos de cabo 2,5 azul, 3 rolos de 2,5 verde, 10 disjuntores 20 A e 10 tomadas 10 A brancas, com entrega na segunda.",
+      "customer_id": "C005",
+      "fields": {
+        "company": "Casa do Eletricista Sousas Ltda",
+        "contact_name": "Valdir",
+        "contact": "(19) 99654-1123",
+        "cnpj": "08.331.572/0001-30",
+        "deadline": "Segunda-feira, 21/12/2026",
+        "delivery_address": null,
+        "referenced_documents": [],
+        "amount_mentioned": null
+      },
+      "items": [
+        {
+          "as_written": "5 rolo cabo 2,5 azul",
+          "sku": "CAB-FLEX-2.5-AZ",
+          "quantity": 5,
+          "unit": "rolo 100 m"
+        },
+        {
+          "as_written": "3 rolo 2,5 verde",
+          "sku": "CAB-FLEX-2.5-VD",
+          "quantity": 3,
+          "unit": "rolo 100 m"
+        },
+        {
+          "as_written": "10 disjuntor 20a",
+          "sku": "DJ-MONO-20",
+          "quantity": 10,
+          "unit": "peça"
+        },
+        {
+          "as_written": "1 cx de tomada 10a branca (aquela de 10 unid)",
+          "sku": "TOM-10-BR",
+          "quantity": 10,
+          "unit": "peça"
+        }
+      ],
+      "alerts": [
+        "Disjuntor 20 A interpretado como monopolar (DJ-MONO-20); confirmar se não for bipolar.",
+        "Tomada cadastrada por peça; caixa de 10 unidades lançada como 10 peças."
+      ],
+      "next_step": "Confirmar com o Valdir que o disjuntor é monopolar, lançar o pedido no ERP (cerca de R$ 1.903,10 pela tabela, todos os itens em estoque) e programar a entrega em Sousas para segunda 21/12.",
+      "suggested_reply": "Bom dia, Valdir! Pedido anotado: 5 rolos de cabo 2,5 azul, 3 rolos de 2,5 verde, 10 disjuntores 20 A e 10 tomadas 10 A brancas. Só confirma: o disjuntor é o monopolar, certo? Tudo em estoque, programamos a entrega para segunda. Equipe Horizonte",
+      "confidence": 0.88
+    },
+    "model": "claude-opus-5-5",
+    "ms": 11709,
+    "usage": {
+      "input": 164,
+      "output": 894,
+      "cacheRead": 0,
+      "cacheWrite": 7251
+    },
+    "triagedAt": "2026-12-18T03:59:11.494Z"
+  },
+  "M02": {
+    "record": {
+      "category": "quote",
+      "category_reason": "Cliente pede cotação de lista de materiais para a torre A de uma obra nova, com prazo para a proposta.",
+      "priority": "high",
+      "priority_reason": "Cliente curva A, cotação de cerca de R$ 102 mil com proposta pedida até terça (22/12).",
+      "department": "quotes",
+      "sentiment": "neutral",
+      "summary": "Quer cotação de materiais elétricos para a torre A do Residencial Jardim Botânico, com entrega fracionada a partir de 11/01 e proposta até 22/12.",
+      "customer_id": "C004",
+      "fields": {
+        "company": "MRZ Incorporadora S.A.",
+        "contact_name": "Patrícia Moreira",
+        "contact": "suprimentos@mrz-incorporadora.com.br",
+        "cnpj": "12.904.633/0001-45",
+        "deadline": "Proposta até 22/12; entrega fracionada a partir de 11/01",
+        "delivery_address": "Rua das Paineiras, 400, Campinas (Residencial Jardim Botânico, torre A)",
+        "referenced_documents": [],
+        "amount_mentioned": null
+      },
+      "items": [
+        {
+          "as_written": "20 rolos de cabo flexível 2,5 mm² azul",
+          "sku": "CAB-FLEX-2.5-AZ",
+          "quantity": 20,
+          "unit": "rolo"
+        },
+        {
+          "as_written": "20 rolos de cabo flexível 2,5 mm² preto",
+          "sku": "CAB-FLEX-2.5-PT",
+          "quantity": 20,
+          "unit": "rolo"
+        },
+        {
+          "as_written": "20 rolos de cabo flexível 2,5 mm² verde",
+          "sku": "CAB-FLEX-2.5-VD",
+          "quantity": 20,
+          "unit": "rolo"
+        },
+        {
+          "as_written": "40 rolos de cabo 1,5 mm² azul",
+          "sku": "CAB-FLEX-1.5-AZ",
+          "quantity": 40,
+          "unit": "rolo"
+        },
+        {
+          "as_written": "25 rolos de cabo 6 mm² preto",
+          "sku": "CAB-FLEX-6-PT",
+          "quantity": 25,
+          "unit": "rolo"
+        },
+        {
+          "as_written": "10 rolos de cabo 10 mm² preto",
+          "sku": "CAB-FLEX-10-PT",
+          "quantity": 10,
+          "unit": "rolo"
+        },
+        {
+          "as_written": "48 quadros de distribuição de 24 disjuntores",
+          "sku": "QD-24",
+          "quantity": 48,
+          "unit": "peça"
+        },
+        {
+          "as_written": "600 disjuntores monopolares 20 A",
+          "sku": "DJ-MONO-20",
+          "quantity": 600,
+          "unit": "peça"
+        },
+        {
+          "as_written": "96 DR bipolar 40 A 30 mA",
+          "sku": "DR-40-30",
+          "quantity": 96,
+          "unit": "peça"
+        },
+        {
+          "as_written": "96 DPS 275 V",
+          "sku": "DPS-275-20",
+          "quantity": 96,
+          "unit": "peça"
+        },
+        {
+          "as_written": "3.000 caixas 4x2",
+          "sku": "CX-4X2",
+          "quantity": 3000,
+          "unit": "peça"
+        },
+        {
+          "as_written": "120 rolos de eletroduto corrugado 3/4\"",
+          "sku": "ELD-CORR-3/4",
+          "quantity": 120,
+          "unit": "rolo"
+        },
+        {
+          "as_written": "1.500 tomadas 10 A brancas",
+          "sku": "TOM-10-BR",
+          "quantity": 1500,
+          "unit": "peça"
+        },
+        {
+          "as_written": "40 luminárias de emergência LED",
+          "sku": null,
+          "quantity": 40,
+          "unit": "peça"
+        }
+      ],
+      "alerts": [
+        "Valor estimado pela tabela é de cerca de R$ 102 mil, acima de R$ 20 mil: desconto deve ser negociado pelo gerente comercial.",
+        "Estoque insuficiente de QD-24: 6 em estoque para 48 pedidos.",
+        "Estoque insuficiente de DJ-MONO-20: 410 em estoque para 600 pedidos.",
+        "Estoque insuficiente de DR-40-30: 38 em estoque para 96 pedidos.",
+        "Estoque insuficiente de CX-4X2: 2.400 em estoque para 3.000 pedidas.",
+        "Estoque insuficiente de ELD-CORR-3/4: 70 em estoque para 120 pedidos.",
+        "Estoque insuficiente de TOM-10-BR: 600 em estoque para 1.500 pedidas.",
+        "Luminária de emergência LED não tem correspondência no catálogo.",
+        "Cliente sem títulos em aberto; prazo cadastrado de 35 dias confere com o pedido."
+      ],
+      "next_step": "Montar a cotação com a tabela e acionar o gerente comercial para a negociação de desconto. Verificar com Compras a reposição dos itens com estoque insuficiente e a luminária de emergência, para enviar a proposta até 22/12.",
+      "suggested_reply": "Bom dia, Patrícia,\n\nRecebemos a lista da torre A do Residencial Jardim Botânico. Obrigado por contar com a gente mais uma vez.\n\nJá estamos montando a proposta, com a condição de 35 dias e a entrega fracionada a partir de 11/01 na Rua das Paineiras, 400. Alguns itens precisam de reposição para atender as quantidades, e as luminárias de emergência LED não fazem parte da nossa linha atual. Vamos verificar essas opções e os prazos com nossos setores internos.\n\nEnviamos a proposta completa até terça, 22/12. Se precisar de algo antes, é só chamar.\n\nAtenciosamente,\nEquipe Horizonte",
+      "confidence": 0.93
+    },
+    "model": "claude-opus-5-5",
+    "ms": 22285,
+    "usage": {
+      "input": 530,
+      "output": 2397,
+      "cacheRead": 0,
+      "cacheWrite": 7251
+    },
+    "triagedAt": "2026-12-18T03:59:22.049Z"
+  },
+  "M03": {
+    "record": {
+      "category": "complaint",
+      "category_reason": "Cliente reclama que o pedido PV-24877 não foi entregue e ameaça trocar de fornecedor.",
+      "priority": "high",
+      "priority_reason": "Equipe parada na obra, cliente ameaça trocar de fornecedor e pede entrega hoje.",
+      "department": "after_sales",
+      "sentiment": "angry",
+      "summary": "Cliente quer posição e entrega hoje do PV-24877, que está atrasado e com a equipe parada na obra de Sumaré.",
+      "customer_id": "C003",
+      "fields": {
+        "company": "Pedra Forte Construções Ltda",
+        "contact_name": "Lucas Pedroso",
+        "contact": "compras@pedraforte.com.br",
+        "cnpj": "33.716.420/0001-91",
+        "deadline": "Hoje (2026-12-18)",
+        "delivery_address": null,
+        "referenced_documents": [
+          "PV-24877"
+        ],
+        "amount_mentioned": null
+      },
+      "items": [
+        {
+          "as_written": "cabo",
+          "sku": null,
+          "quantity": null,
+          "unit": null
+        },
+        {
+          "as_written": "quadro",
+          "sku": "QD-12",
+          "quantity": null,
+          "unit": "peça"
+        }
+      ],
+      "alerts": [
+        "PV-24877 (R$ 8.340,00) está retido pelo financeiro por título vencido.",
+        "NF 87650 de R$ 6.212,40 vencida desde 28/11/2026, há mais de 10 dias.",
+        "O cliente não parece saber da retenção, e não há registro de que tenha sido avisado.",
+        "O pedido inclui cabos de 2,5 e 6 mm²; a cor e a quantidade não constam no resumo do ERP.",
+        "O cliente diz que é a segunda falha no mês, com risco de perder o cliente."
+      ],
+      "next_step": "Acionar o financeiro agora para confirmar a retenção e avisar o Lucas e a Silvia (financeiro da Pedra Forte) sobre a NF 87650 vencida. Quando o pagamento for comprovado, pedir à logística a liberação e uma posição de entrega.",
+      "suggested_reply": "Bom dia, Lucas.\n\nPedimos desculpas pela falta de retorno. Você tem razão: deveríamos ter avisado antes.\n\nVerificamos o PV-24877. Ele não saiu para entrega porque está retido no sistema financeiro, em razão da NF 87650 (R$ 6.212,40, vencida em 28/11). Pela nossa política, pedidos ficam retidos quando há título vencido há mais de 10 dias.\n\nJá acionamos nosso financeiro para tratar o caso com prioridade. Se o pagamento já foi feito, envie o comprovante para financeiro@horizonte-eletricos.com.br. A segunda via atualizada pode ser solicitada no mesmo e-mail.\n\nAssim que o financeiro liberar, confirmamos com a logística a previsão de entrega e retornamos para você o quanto antes.\n\nEquipe Horizonte",
+      "confidence": 0.92
+    },
+    "model": "claude-opus-5-5",
+    "ms": 13290,
+    "usage": {
+      "input": 253,
+      "output": 1004,
+      "cacheRead": 0,
+      "cacheWrite": 7251
+    },
+    "triagedAt": "2026-12-18T03:59:13.035Z"
+  },
+  "M04": {
+    "record": {
+      "category": "billing",
+      "category_reason": "Cliente pede segunda via de boleto da NF 88105.",
+      "priority": "medium",
+      "priority_reason": "Título vencido desde 16/12, regularização interessa à empresa; cliente curva C.",
+      "department": "finance",
+      "sentiment": "positive",
+      "summary": "Daniela pede 2ª via do boleto da NF 88105, que está vencida desde 16/12.",
+      "customer_id": "C006",
+      "fields": {
+        "company": "Elétrica Ponto Certo Comércio Ltda ME",
+        "contact_name": "Daniela",
+        "contact": "(19) 98877-3350",
+        "cnpj": "19.645.208/0001-77",
+        "deadline": null,
+        "delivery_address": null,
+        "referenced_documents": [
+          "NF 88105"
+        ],
+        "amount_mentioned": null
+      },
+      "items": [],
+      "alerts": [
+        "NF 88105 de R$ 2.840,90 venceu em 16/12/2026 e está em aberto.",
+        "Boleto vencido tem multa de 2% e juros de 1% ao mês; a 2ª via deve sair atualizada.",
+        "Se passar de 10 dias de atraso (após 26/12), novos pedidos ficam retidos."
+      ],
+      "next_step": "Encaminhar ao Financeiro para emitir a 2ª via atualizada da NF 88105 e enviar à Daniela.",
+      "suggested_reply": "Oi, Daniela! Tudo bem sim 😊 Vou pedir a 2ª via da NF 88105 ao nosso financeiro. Como o boleto venceu em 16/12, ele sai atualizado com multa de 2% e juros de 1% ao mês. Assim que tiver, te mando por aqui. Se preferir, pode falar também com financeiro@horizonte-eletricos.com.br. Equipe Horizonte",
+      "confidence": 0.95
+    },
+    "model": "claude-opus-5-5",
+    "ms": 9393,
+    "usage": {
+      "input": 123,
+      "output": 603,
+      "cacheRead": 0,
+      "cacheWrite": 7251
+    },
+    "triagedAt": "2026-12-18T03:59:09.167Z"
+  },
+  "M05": {
+    "record": {
+      "category": "technical_question",
+      "category_reason": "Eletricista pergunta se o DR de 40 A é adequado para um chuveiro de 7.500 W em 220 V.",
+      "priority": "low",
+      "priority_reason": "Dúvida técnica pontual de remetente não cadastrado, sem prazo nem pedido envolvido.",
+      "department": "technical",
+      "sentiment": "neutral",
+      "summary": "Eletricista quer saber se o DR bipolar 40 A 30 mA serve para um chuveiro de 7.500 W em 220 V.",
+      "customer_id": null,
+      "fields": {
+        "company": null,
+        "contact_name": "Edson Lima",
+        "contact": "edson.eletrica@gmail.com",
+        "cnpj": null,
+        "deadline": null,
+        "delivery_address": null,
+        "referenced_documents": [],
+        "amount_mentioned": null
+      },
+      "items": [
+        {
+          "as_written": "DR de 40 A",
+          "sku": "DR-40-30",
+          "quantity": null,
+          "unit": "peça"
+        }
+      ],
+      "alerts": [
+        "Remetente não cadastrado: vendas só para empresas ou eletricistas com cadastro.",
+        "A resposta técnica deve ser validada pelo suporte técnico."
+      ],
+      "next_step": "Encaminhar a dúvida ao suporte técnico para responder sobre o dimensionamento do DR. Oferecer o cadastro de eletricista caso ele queira comprar.",
+      "suggested_reply": "Olá, Edson! Obrigado pelo contato. Encaminhamos sua dúvida sobre o DR de 40 A (bipolar, 30 mA) para o chuveiro de 7.500 W em 220 V ao nosso suporte técnico, que vai confirmar o dimensionamento e retornar para você. Se quiser comprar com a gente, fazemos o cadastro de eletricista. Basta nos avisar que enviamos o passo a passo. Equipe Horizonte",
+      "confidence": 0.9
+    },
+    "model": "claude-opus-5-5",
+    "ms": 5357,
+    "usage": {
+      "input": 155,
+      "output": 632,
+      "cacheRead": 7251,
+      "cacheWrite": 0
+    },
+    "triagedAt": "2026-12-18T03:59:14.543Z"
+  },
+  "M06": {
+    "record": {
+      "category": "technical_question",
+      "category_reason": "Cliente pede orientação técnica sobre DR que desarma com carga de máquinas de solda e recomendação de produto mais adequado.",
+      "priority": "high",
+      "priority_reason": "Cliente curva A (indústria) com DR desarmando várias vezes ao dia na linha de solda, afetando a produção.",
+      "department": "technical",
+      "sentiment": "neutral",
+      "summary": "Quer orientação técnica e recomendação de produto para DR 63 A tetrapolar que desarma repetidamente no quadro da linha de solda (PV-24855), e pergunta sobre visita técnica.",
+      "customer_id": "C008",
+      "fields": {
+        "company": "Metalúrgica Taquaral Ltda",
+        "contact_name": "Sérgio Kato",
+        "contact": "manutencao@metaltaquaral.com.br",
+        "cnpj": "05.762.318/0001-54",
+        "deadline": null,
+        "delivery_address": null,
+        "referenced_documents": [
+          "PV-24855"
+        ],
+        "amount_mentioned": null
+      },
+      "items": [
+        {
+          "as_written": "DR tetrapolar 63 A",
+          "sku": "DR-63-30",
+          "quantity": null,
+          "unit": "peça"
+        }
+      ],
+      "alerts": [
+        "Não fazemos visita técnica; só podemos indicar instaladores parceiros.",
+        "DR-63-30 tem apenas 9 unidades em estoque, caso haja troca.",
+        "Cliente já trocou o DR uma vez; se houver suspeita de defeito, aplica-se recolhimento para análise pela garantia do fabricante.",
+        "Cliente curva A sem títulos em aberto."
+      ],
+      "next_step": "Encaminhar ao suporte técnico para contato com Sérgio hoje sobre o desarme do DR com carga de solda; informar que não fazemos visita e oferecer indicação de instalador parceiro.",
+      "suggested_reply": "Olá, Sérgio, bom dia.\n\nObrigado pelo contato. Já passamos o seu caso do DR tetrapolar 63 A (PV-24855) para o nosso suporte técnico, que vai avaliar a aplicação com as máquinas de solda e retornar com uma orientação e, se for o caso, uma recomendação de produto.\n\nNão fazemos visita técnica, mas podemos indicar um instalador parceiro para avaliar o quadro no local, se você quiser.\n\nSe houver suspeita de defeito, também podemos recolher a peça para análise pela garantia do fabricante.\n\nRetornamos em breve.\n\nAtenciosamente,\nEquipe Horizonte",
+      "confidence": 0.9
+    },
+    "model": "claude-opus-5-5",
+    "ms": 7447,
+    "usage": {
+      "input": 288,
+      "output": 870,
+      "cacheRead": 7251,
+      "cacheWrite": 0
+    },
+    "triagedAt": "2026-12-18T03:59:18.958Z"
+  },
+  "M07": {
+    "record": {
+      "category": "return_exchange",
+      "category_reason": "Cliente recebeu painéis LED de 18 W no lugar dos 24 W pedidos e solicita troca.",
+      "priority": "high",
+      "priority_reason": "Cliente curva A com erro nosso no pedido e prazo de obra (forro fecha dia 28).",
+      "department": "after_sales",
+      "sentiment": "neutral",
+      "summary": "Quer trocar 24 painéis LED 18 W entregues por engano pelos 24 W pedidos no PV-24890 (NF 88230) até sexta que vem.",
+      "customer_id": "C002",
+      "fields": {
+        "company": "Alicerce Engenharia e Obras Ltda",
+        "contact_name": "Fábio Nunes",
+        "contact": "fabio@alicerceeng.com.br",
+        "cnpj": "27.553.901/0001-08",
+        "deadline": "Sexta-feira que vem (antes do fechamento do forro em 28/12)",
+        "delivery_address": null,
+        "referenced_documents": [
+          "PV-24890",
+          "NF 88230"
+        ],
+        "amount_mentioned": null
+      },
+      "items": [
+        {
+          "as_written": "24 painéis LED de 18 W (recebidos por engano)",
+          "sku": "LUM-PAINEL-18",
+          "quantity": 24,
+          "unit": "peça"
+        },
+        {
+          "as_written": "24 W (pedido original)",
+          "sku": "LUM-PAINEL-24",
+          "quantity": 24,
+          "unit": "peça"
+        }
+      ],
+      "alerts": [
+        "Divergência de data: ERP registra entrega em 16/12, cliente diz que recebeu ontem (17/12).",
+        "Erro de separação nosso: política prevê busca e troca sem custo em até 2 dias úteis.",
+        "Estoque de LUM-PAINEL-24 suficiente (180 un.) para a troca."
+      ],
+      "next_step": "Confirmar o erro de separação do PV-24890 e agendar com a Logística a coleta dos 24 painéis 18 W e entrega dos 24 W na obra em até 2 dias úteis, confirmando o endereço da obra com o Fábio.",
+      "suggested_reply": "Olá, Fábio,\n\nObrigado por avisar e desculpe pelo erro no pedido PV-24890 (NF 88230).\n\nComo o erro foi nosso, vamos buscar os 24 painéis LED de 18 W e entregar os 24 painéis de 24 W sem custo para você. Nossa política é fazer essa troca em até 2 dias úteis, então fica dentro do seu prazo.\n\nVou confirmar o agendamento com a nossa logística e retorno ainda hoje com a data. Pode só confirmar o endereço da obra e quem vai receber?\n\nAtenciosamente,\nEquipe Horizonte",
+      "confidence": 0.95
+    },
+    "model": "claude-opus-5-5",
+    "ms": 7959,
+    "usage": {
+      "input": 226,
+      "output": 910,
+      "cacheRead": 7251,
+      "cacheWrite": 0
+    },
+    "triagedAt": "2026-12-18T03:59:21.008Z"
+  },
+  "M08": {
+    "record": {
+      "category": "quote",
+      "category_reason": "Cliente pergunta disponibilidade e preço de refletor LED 100 W e condiciona a compra a um bom preço.",
+      "priority": "low",
+      "priority_reason": "Cliente curva C, valor baixo (cerca de R$ 534) e sem prazo informado.",
+      "department": "sales",
+      "sentiment": "neutral",
+      "summary": "Ricardo quer saber o preço do refletor LED 100 W e se há estoque, com intenção de levar 6 unidades se o preço for bom.",
+      "customer_id": "C010",
+      "fields": {
+        "company": "RJ Instalações Elétricas (Ricardo Jesus)",
+        "contact_name": "Ricardo Jesus",
+        "contact": "(19) 99107-6654",
+        "cnpj": "38.442.915/0001-20",
+        "deadline": null,
+        "delivery_address": null,
+        "referenced_documents": [],
+        "amount_mentioned": null
+      },
+      "items": [
+        {
+          "as_written": "refletor led 100w",
+          "sku": "REF-LED-100",
+          "quantity": 6,
+          "unit": "peça"
+        }
+      ],
+      "alerts": [
+        "Pedido PV-24910 (R$ 1.250,00) ainda aguardando confirmação do Pix.",
+        "Cliente com pagamento à vista (Pix).",
+        "6 refletores somam R$ 534,00 pela tabela; há 22 em estoque.",
+        "Desconto não está previsto em política para este valor; depende de aprovação comercial."
+      ],
+      "next_step": "Informar o preço de tabela (R$ 89,00/un) e o estoque disponível, e verificar com Vendas se há margem para desconto. Aproveitar para lembrar a pendência do Pix do PV-24910.",
+      "suggested_reply": "Opa, Ricardo! Temos sim o refletor LED 100 W 6500 K IP66, com estoque. Sai a R$ 89,00 a unidade, R$ 534,00 nas 6. Vou ver com o comercial se dá pra melhorar o preço e já te retorno. Aproveitando: o Pix do pedido PV-24910 ainda está pendente por aqui, consegue confirmar?",
+      "confidence": 0.92
+    },
+    "model": "claude-opus-5-5",
+    "ms": 6714,
+    "usage": {
+      "input": 112,
+      "output": 706,
+      "cacheRead": 7251,
+      "cacheWrite": 0
+    },
+    "triagedAt": "2026-12-18T03:59:21.273Z"
+  },
+  "M09": {
+    "record": {
+      "category": "order",
+      "category_reason": "Cliente pede confirmação de entrega de pedido existente e inclusão de itens nele.",
+      "priority": "high",
+      "priority_reason": "Cliente curva A com entrega prevista para amanhã e inclusão de item que precisa entrar a tempo.",
+      "department": "sales",
+      "sentiment": "positive",
+      "summary": "Confirmar a entrega do PV-24903 em 19/12 e incluir 4 quadros de 24 disjuntores no mesmo pedido.",
+      "customer_id": "C001",
+      "fields": {
+        "company": "Construtora Vale Verde Ltda",
+        "contact_name": "Renata Albuquerque",
+        "contact": "renata.compras@valeverde-construtora.com.br",
+        "cnpj": "41.208.375/0001-62",
+        "deadline": "2026-12-19",
+        "delivery_address": null,
+        "referenced_documents": [
+          "PV-24903"
+        ],
+        "amount_mentioned": null
+      },
+      "items": [
+        {
+          "as_written": "4 quadros de distribuição de 24 disjuntores",
+          "sku": "QD-24",
+          "quantity": 4,
+          "unit": "peça"
+        }
+      ],
+      "alerts": [
+        "PV-24903 está em separação com entrega prevista para 19/12.",
+        "QD-24 tem apenas 6 unidades em estoque; os 4 pedidos estão disponíveis, mas o estoque está baixo.",
+        "Inclusão de item em pedido já em separação depende de confirmação da logística."
+      ],
+      "next_step": "Verificar com a logística se é possível incluir 4 QD-24 no PV-24903 sem alterar a entrega de 19/12, reservar as unidades e confirmar com a Renata.",
+      "suggested_reply": "Olá, Renata!\n\nO PV-24903 está em separação, com entrega prevista para amanhã, 19/12.\n\nSobre os 4 quadros de distribuição de 24 disjuntores: temos em estoque. Vamos verificar com a logística se dá para incluir no mesmo pedido sem mudar a entrega e já retornamos com a confirmação.\n\nAbraço,\nEquipe Horizonte",
+      "confidence": 0.93
+    },
+    "model": "claude-opus-5-5",
+    "ms": 6116,
+    "usage": {
+      "input": 211,
+      "output": 699,
+      "cacheRead": 7251,
+      "cacheWrite": 0
+    },
+    "triagedAt": "2026-12-18T03:59:25.089Z"
+  },
+  "M10": {
+    "record": {
+      "category": "other",
+      "category_reason": "Mensagem de prospecção comercial de agência de marketing, sem relação com compra de materiais (spam).",
+      "priority": "low",
+      "priority_reason": "Spam de marketing sem impacto na operação.",
+      "department": "sales",
+      "sentiment": "neutral",
+      "summary": "Agência de marketing oferece serviços de SEO e tráfego pago e pede reunião.",
+      "customer_id": null,
+      "fields": {
+        "company": "Growth Leads Digital",
+        "contact_name": null,
+        "contact": "contato@growthleads-digital.com",
+        "cnpj": null,
+        "deadline": null,
+        "delivery_address": null,
+        "referenced_documents": [],
+        "amount_mentioned": null
+      },
+      "items": [],
+      "alerts": [
+        "Remetente não cadastrado.",
+        "Mensagem de prospecção/spam, sem pedido de produto."
+      ],
+      "next_step": "Arquivar como spam, sem resposta.",
+      "suggested_reply": null,
+      "confidence": 0.97
+    },
+    "model": "claude-opus-5-5",
+    "ms": 3110,
+    "usage": {
+      "input": 169,
+      "output": 316,
+      "cacheRead": 7251,
+      "cacheWrite": 0
+    },
+    "triagedAt": "2026-12-18T03:59:24.136Z"
+  },
+  "M11": {
+    "record": {
+      "category": "other",
+      "category_reason": "Cliente pergunta se a empresa faz instalação, serviço que não oferecemos; não há pedido de produto definido.",
+      "priority": "medium",
+      "priority_reason": "Cliente curva C com garagem sem iluminação e prazo até o fim de semana; há chance de venda dos materiais.",
+      "department": "sales",
+      "sentiment": "neutral",
+      "summary": "Síndica quer saber se fazemos instalação para trocar a iluminação queimada da garagem até o fim de semana.",
+      "customer_id": "C009",
+      "fields": {
+        "company": "Condomínio Residencial Parque das Flores",
+        "contact_name": "Cláudia",
+        "contact": "(19) 99230-7781",
+        "cnpj": "14.590.227/0001-86",
+        "deadline": "Até o fim de semana (19-20/12/2026)",
+        "delivery_address": null,
+        "referenced_documents": [],
+        "amount_mentioned": null
+      },
+      "items": [],
+      "alerts": [
+        "Não fazemos instalação; política é indicar instalador parceiro.",
+        "Cliente com pagamento à vista e sem histórico de pedidos.",
+        "Pedido mínimo para entrega é R$ 300; sábado só há balcão para retirada até 12h."
+      ],
+      "next_step": "Informar que não fazemos instalação e indicar instalador parceiro; levantar tipo e quantidade de luminárias para montar o pedido (ex.: refletor ou painel LED).",
+      "suggested_reply": "Bom dia, Cláudia! A gente não faz instalação, só vende o material. Mas posso te indicar um instalador parceiro. Para já separar as peças, me conta quantas luminárias são e qual é o tipo (painel, refletor, lâmpada tubular). Se der para mandar uma foto, ajuda bastante. Lembrando: no sábado só temos retirada no balcão, das 8h às 12h.",
+      "confidence": 0.85
+    },
+    "model": "claude-opus-5-5",
+    "ms": 6326,
+    "usage": {
+      "input": 159,
+      "output": 628,
+      "cacheRead": 7251,
+      "cacheWrite": 0
+    },
+    "triagedAt": "2026-12-18T03:59:27.614Z"
+  },
+  "M12": {
+    "record": {
+      "category": "order",
+      "category_reason": "Cliente envia ordem de compra com itens e quantidades para entrega.",
+      "priority": "medium",
+      "priority_reason": "Cliente curva B sem urgência declarada, mas um item está sem estoque.",
+      "department": "sales",
+      "sentiment": "neutral",
+      "summary": "Cliente quer lançar a OC 5531 (fitas, caixas 4x2, eletrodutos e interruptores) com entrega em Hortolândia e prazo de 28 dias.",
+      "customer_id": "C007",
+      "fields": {
+        "company": "Depósito Santa Rita Materiais de Construção Ltda",
+        "contact_name": "Gilberto",
+        "contact": "gilberto@depsantarita.com.br",
+        "cnpj": "22.187.649/0001-13",
+        "deadline": null,
+        "delivery_address": "Av. Olívio Franceschini, 1200, Hortolândia",
+        "referenced_documents": [
+          "OC 5531"
+        ],
+        "amount_mentioned": null
+      },
+      "items": [
+        {
+          "as_written": "50 fitas isolantes 20 m",
+          "sku": "FITA-ISOL-20",
+          "quantity": 50,
+          "unit": "peça"
+        },
+        {
+          "as_written": "300 caixas 4x2",
+          "sku": "CX-4X2",
+          "quantity": 300,
+          "unit": "peça"
+        },
+        {
+          "as_written": "20 rolos eletroduto corrugado 3/4",
+          "sku": "ELD-CORR-3/4",
+          "quantity": 20,
+          "unit": "rolo 50 m"
+        },
+        {
+          "as_written": "10 rolos eletroduto corrugado 1\"",
+          "sku": "ELD-CORR-1",
+          "quantity": 10,
+          "unit": "rolo 50 m"
+        },
+        {
+          "as_written": "200 interruptores simples brancos",
+          "sku": "INT-SIMP-BR",
+          "quantity": 200,
+          "unit": "peça"
+        }
+      ],
+      "alerts": [
+        "Eletroduto corrugado 1\" (ELD-CORR-1) está com estoque zerado; pedido de 10 rolos.",
+        "Demais itens com estoque suficiente.",
+        "Cliente sem títulos em aberto; prazo cadastrado de 28 dias."
+      ],
+      "next_step": "Lançar a OC 5531 no ERP com os itens disponíveis e confirmar com o cliente se aguarda o eletroduto 1\" ou fatura sem ele; checar previsão de reposição com compras.",
+      "suggested_reply": "Olá, Gilberto, tudo bem?\n\nRecebemos a OC 5531, obrigado. Fitas isolantes, caixas 4x2, eletroduto 3/4\" e interruptores simples estão em estoque, e a entrega no depósito em Hortolândia sai em até 2 dias úteis, no seu prazo normal de 28 dias.\n\nO eletroduto corrugado 1\" está sem estoque no momento. Vamos verificar a previsão de reposição e te retornamos. Você prefere que a gente envie agora os demais itens e o eletroduto 1\" depois, ou aguarda para entregar tudo junto?\n\nAbraço,\nEquipe Horizonte",
+      "confidence": 0.93
+    },
+    "model": "claude-opus-5-5",
+    "ms": 8511,
+    "usage": {
+      "input": 252,
+      "output": 1023,
+      "cacheRead": 7251,
+      "cacheWrite": 0
+    },
+    "triagedAt": "2026-12-18T03:59:30.575Z"
+  },
+  "M13": {
+    "record": {
+      "category": "quote",
+      "category_reason": "Empresa pede cotação de cabos solares, DPS e string box.",
+      "priority": "medium",
+      "priority_reason": "Prospect novo com volume relevante, sem prazo urgente e fora da área de entrega listada.",
+      "department": "quotes",
+      "sentiment": "neutral",
+      "summary": "Quer cotação de 30 rolos de cabo solar 6 mm², 40 DPS 275 V e 20 string box, e pergunta se atendemos Indaiatuba.",
+      "customer_id": null,
+      "fields": {
+        "company": "Solaris Energia",
+        "contact_name": "Juliana Prado",
+        "contact": "compras@solarisenergia.com.br",
+        "cnpj": "45.871.230/0001-09",
+        "deadline": null,
+        "delivery_address": "Indaiatuba",
+        "referenced_documents": [],
+        "amount_mentioned": null
+      },
+      "items": [
+        {
+          "as_written": "30 rolos de cabo solar 6 mm² (vermelho e preto)",
+          "sku": null,
+          "quantity": 30,
+          "unit": "rolo"
+        },
+        {
+          "as_written": "40 DPS 275 V",
+          "sku": "DPS-275-20",
+          "quantity": 40,
+          "unit": "peça"
+        },
+        {
+          "as_written": "20 string box",
+          "sku": null,
+          "quantity": 20,
+          "unit": "peça"
+        }
+      ],
+      "alerts": [
+        "Remetente não cadastrado; precisa de cadastro (CNPJ, contrato social e duas referências comerciais).",
+        "Cabo solar 6 mm² sem correspondência no catálogo (só há cabo flexível 750 V 6 mm² preto).",
+        "String box sem correspondência no catálogo.",
+        "Indaiatuba não está na lista de cidades da entrega própria; confirmar com Logística.",
+        "DPS-275-20 com estoque de 150, suficiente para as 40 peças."
+      ],
+      "next_step": "Orçamentos deve cotar os 40 DPS, verificar com Compras se é possível fornecer cabo solar e string box, e confirmar com Logística o atendimento em Indaiatuba. Em paralelo, enviar os requisitos de cadastro.",
+      "suggested_reply": "Olá, Juliana, tudo bem?\n\nObrigado pelo contato com a Horizonte.\n\nO DPS 275 V 20 kA temos em linha e vamos incluí-lo na cotação. O cabo solar 6 mm² e a string box não fazem parte do nosso catálogo hoje. Vamos verificar se conseguimos atender esses itens e retornamos para você.\n\nSobre a entrega, nossa entrega própria cobre Campinas e região. Vamos confirmar com a logística o atendimento em Indaiatuba e incluímos a resposta na cotação.\n\nPara faturar, precisamos fazer o cadastro da Solaris. Para isso, envie o contrato social e duas referências comerciais. O prazo de pagamento é definido pelo financeiro após a análise.\n\nAtenciosamente,\nEquipe Horizonte",
+      "confidence": 0.85
+    },
+    "model": "claude-opus-5-5",
+    "ms": 8201,
+    "usage": {
+      "input": 210,
+      "output": 1004,
+      "cacheRead": 7251,
+      "cacheWrite": 0
+    },
+    "triagedAt": "2026-12-18T03:59:32.353Z"
+  },
+  "M14": {
+    "record": {
+      "category": "billing",
+      "category_reason": "Cliente contesta cobrança da NF 87650 alegando pagamento já feito por TED.",
+      "priority": "high",
+      "priority_reason": "Título vencido retém o pedido PV-24877 de R$ 8.340,00 e o cliente diz que já pagou.",
+      "department": "finance",
+      "sentiment": "negative",
+      "summary": "Cliente pede baixa da NF 87650, que diz ter pago por TED em 05/12, e envia comprovante.",
+      "customer_id": "C003",
+      "fields": {
+        "company": "Pedra Forte Construções Ltda",
+        "contact_name": "Silvia Rocha",
+        "contact": "financeiro@pedraforte.com.br",
+        "cnpj": "33.716.420/0001-91",
+        "deadline": null,
+        "delivery_address": null,
+        "referenced_documents": [
+          "NF 87650",
+          "PV-24877"
+        ],
+        "amount_mentioned": null
+      },
+      "items": [],
+      "alerts": [
+        "NF 87650 de R$ 6.212,40 consta como VENCIDA desde 28/11 no ERP.",
+        "Pedido PV-24877 (R$ 8.340,00) está retido pelo financeiro por causa desse título.",
+        "Cliente alega pagamento por TED em 05/12; conferir o comprovante anexo com o extrato bancário."
+      ],
+      "next_step": "Encaminhar ao Financeiro para conferir o comprovante no extrato e dar baixa na NF 87650. Se confirmado, liberar o PV-24877 e avisar Compras (Lucas Pedroso).",
+      "suggested_reply": "Olá, Silvia, tudo bem?\n\nRecebemos seu e-mail e o comprovante da TED de 05/12 referente à NF 87650. Nosso financeiro vai conferir o pagamento no extrato e regularizar no sistema.\n\nAssim que a conferência for concluída, retornamos com a confirmação.\n\nObrigado pelo envio.\n\nEquipe Horizonte",
+      "confidence": 0.93
+    },
+    "model": "claude-opus-5-5",
+    "ms": 5709,
+    "usage": {
+      "input": 209,
+      "output": 663,
+      "cacheRead": 7251,
+      "cacheWrite": 0
+    },
+    "triagedAt": "2026-12-18T03:59:30.813Z"
+  },
+  "M15": {
+    "record": {
+      "category": "other",
+      "category_reason": "Pergunta sobre horário de funcionamento no sábado.",
+      "priority": "low",
+      "priority_reason": "Dúvida simples de horário, sem pedido nem prazo envolvido.",
+      "department": "sales",
+      "sentiment": "neutral",
+      "summary": "Quer saber se a loja abre no sábado.",
+      "customer_id": null,
+      "fields": {
+        "company": null,
+        "contact_name": null,
+        "contact": "(19) 98102-3394",
+        "cnpj": null,
+        "deadline": null,
+        "delivery_address": null,
+        "referenced_documents": [],
+        "amount_mentioned": null
+      },
+      "items": [],
+      "alerts": [
+        "Remetente não cadastrado (telefone não consta no cadastro)."
+      ],
+      "next_step": "Informar o horário de sábado (8h às 12h, só balcão para retirada) e verificar se é empresa ou profissional para oferecer cadastro.",
+      "suggested_reply": "Oi! Abrimos sim no sábado, das 8h às 12h, só balcão para retirada. De segunda a sexta atendemos das 7h30 às 18h. Atendemos empresas e profissionais com cadastro. Você já é cliente nosso? Se quiser, me passa o CNPJ que te ajudo. Equipe Horizonte",
+      "confidence": 0.95
+    },
+    "model": "claude-opus-5-5",
+    "ms": 3961,
+    "usage": {
+      "input": 92,
+      "output": 427,
+      "cacheRead": 7251,
+      "cacheWrite": 0
+    },
+    "triagedAt": "2026-12-18T03:59:31.591Z"
+  },
+  "M16": {
+    "record": {
+      "category": "technical_question",
+      "category_reason": "Cliente pede ficha técnica e certificado Inmetro de produto já entregue, documentação técnica do suporte.",
+      "priority": "high",
+      "priority_reason": "Cliente curva A com exigência da fiscalização de obra e pedido para hoje.",
+      "department": "technical",
+      "sentiment": "neutral",
+      "summary": "Quer a ficha técnica e o certificado Inmetro do cabo flexível 10 mm² entregue no PV-24702, ainda hoje, para a fiscalização do Residencial Bosque.",
+      "customer_id": "C004",
+      "fields": {
+        "company": "MRZ Incorporadora S.A.",
+        "contact_name": "Patrícia Moreira",
+        "contact": "suprimentos@mrz-incorporadora.com.br",
+        "cnpj": "12.904.633/0001-45",
+        "deadline": "2026-12-18 (hoje)",
+        "delivery_address": null,
+        "referenced_documents": [
+          "PV-24702"
+        ],
+        "amount_mentioned": null
+      },
+      "items": [
+        {
+          "as_written": "cabo flexível 10 mm²",
+          "sku": "CAB-FLEX-10-PT",
+          "quantity": null,
+          "unit": "rolo 100 m"
+        }
+      ],
+      "alerts": [
+        "O PV-24702 (R$ 41.200,00, entregue) registra só 'material elétrico da torre B'. Confirme no pedido o item, a cor e o fabricante/lote do cabo 10 mm² antes de enviar os documentos."
+      ],
+      "next_step": "Acionar o suporte técnico para levantar a ficha técnica e o certificado Inmetro do fabricante/lote do cabo 10 mm² entregue no PV-24702. Enviar os documentos à cliente ainda hoje, se possível.",
+      "suggested_reply": "Olá, Patrícia, tudo bem?\n\nRecebemos seu pedido da ficha técnica e do certificado do Inmetro do cabo flexível 10 mm² entregue no PV-24702.\n\nJá encaminhamos ao nosso suporte técnico para confirmar o fabricante e o lote entregues e reunir os documentos. Vamos priorizar para enviar hoje e retornamos assim que tivermos tudo.\n\nAtenciosamente,\nEquipe Horizonte",
+      "confidence": 0.9
+    },
+    "model": "claude-opus-5-5",
+    "ms": 6410,
+    "usage": {
+      "input": 194,
+      "output": 765,
+      "cacheRead": 7251,
+      "cacheWrite": 0
+    },
+    "triagedAt": "2026-12-18T03:59:37.000Z"
+  },
+  "M17": {
+    "record": {
+      "category": "return_exchange",
+      "category_reason": "Cliente relata disjuntores com defeito recebidos e pergunta como trocar.",
+      "priority": "medium",
+      "priority_reason": "Lojista curva B com 2 peças defeituosas e cliente final reclamando; risco de segurança, mas baixo valor.",
+      "department": "after_sales",
+      "sentiment": "negative",
+      "summary": "Quer trocar 2 disjuntores 32 A com defeito (não desarmam) do pedido entregue semana passada.",
+      "customer_id": "C005",
+      "fields": {
+        "company": "Casa do Eletricista Sousas Ltda",
+        "contact_name": "Valdir",
+        "contact": "(19) 99654-1123",
+        "cnpj": "08.331.572/0001-30",
+        "deadline": null,
+        "delivery_address": null,
+        "referenced_documents": [
+          "PV-24885"
+        ],
+        "amount_mentioned": null
+      },
+      "items": [
+        {
+          "as_written": "disjuntor 32a",
+          "sku": "DJ-MONO-32",
+          "quantity": 2,
+          "unit": "peça"
+        }
+      ],
+      "alerts": [
+        "Provável pedido de origem PV-24885 (11/12, R$ 2.310,50, entregue), com disjuntores 32 A; confirmar NF.",
+        "Disjuntor que não desarma é risco de segurança; orientar a não usar as peças.",
+        "Estoque de DJ-MONO-32 disponível: 260 peças."
+      ],
+      "next_step": "Abrir chamado de garantia no pós-venda vinculado ao PV-24885, agendar a coleta das 2 peças para análise e confirmar a troca em até 5 dias úteis se o defeito for confirmado.",
+      "suggested_reply": "Oi, Valdir! Sinto muito pelo problema. Por segurança, peça para seu cliente não usar esses 2 disjuntores. A gente recolhe as peças para análise e, confirmado o defeito, troca em até 5 dias úteis, pela garantia do fabricante. Vou abrir o chamado e te retorno com a data da coleta. Se tiver o número da nota, me passa por aqui que agiliza.",
+      "confidence": 0.88
+    },
+    "model": "claude-opus-5-5",
+    "ms": 6287,
+    "usage": {
+      "input": 137,
+      "output": 697,
+      "cacheRead": 7251,
+      "cacheWrite": 0
+    },
+    "triagedAt": "2026-12-18T03:59:37.115Z"
+  },
+  "M18": {
+    "record": {
+      "category": "other",
+      "category_reason": "Pedido de abertura de cadastro de cliente novo e consulta de prazo de pagamento.",
+      "priority": "medium",
+      "priority_reason": "Potencial cliente novo de alto volume (cerca de R$ 40 mil/mês), sem prazo urgente.",
+      "department": "sales",
+      "sentiment": "positive",
+      "summary": "Construtora Beira-Rio (Americana) quer abrir cadastro e saber o prazo de pagamento; volume estimado de R$ 40 mil/mês.",
+      "customer_id": null,
+      "fields": {
+        "company": "Construtora Beira-Rio",
+        "contact_name": "Rogério Antunes",
+        "contact": "adm@construtorabeirario.com.br",
+        "cnpj": null,
+        "deadline": null,
+        "delivery_address": null,
+        "referenced_documents": [],
+        "amount_mentioned": "R$ 40 mil por mês (volume estimado)"
+      },
+      "items": [],
+      "alerts": [
+        "Remetente não cadastrado no ERP.",
+        "Americana não consta na área de entrega própria (Campinas, Valinhos, Sumaré, Hortolândia, Paulínia, Sousas); verificar a viabilidade da entrega.",
+        "O prazo de pagamento é definido pelo financeiro após a análise de cadastro; não prometer prazo."
+      ],
+      "next_step": "Solicitar CNPJ, contrato social e duas referências comerciais e encaminhar a documentação ao financeiro para análise. Verificar com a logística o atendimento de entregas em Americana e acionar o gerente comercial pelo potencial de volume.",
+      "suggested_reply": "Olá, Rogério, tudo bem?\n\nObrigado pelo contato e pelo interesse na Horizonte.\n\nPara abrir o cadastro, precisamos de:\n- CNPJ da empresa;\n- contrato social;\n- duas referências comerciais.\n\nO prazo de pagamento é definido pelo nosso financeiro depois da análise do cadastro. Em geral, fica em 28 dias.\n\nAs obras de vocês ficam em Americana. Vamos verificar com a nossa logística como podemos atender as entregas na cidade e retornamos com essa informação.\n\nAssim que recebermos os documentos, damos andamento à análise.\n\nAtenciosamente,\nEquipe Horizonte",
+      "confidence": 0.9
+    },
+    "model": "claude-opus-5-5",
+    "ms": 6723,
+    "usage": {
+      "input": 220,
+      "output": 800,
+      "cacheRead": 7251,
+      "cacheWrite": 0
+    },
+    "triagedAt": "2026-12-18T03:59:38.329Z"
+  },
+  "M19": {
+    "record": {
+      "category": "order",
+      "category_reason": "Cliente solicita compra imediata de contatores para retirada hoje.",
+      "priority": "high",
+      "priority_reason": "Cliente curva A com prensa parada e pede para hoje.",
+      "department": "sales",
+      "sentiment": "neutral",
+      "summary": "Quer 4 contatores tripolares 25 A bobina 220 V hoje, para retirada, pois uma prensa está parada.",
+      "customer_id": "C008",
+      "fields": {
+        "company": "Metalúrgica Taquaral Ltda",
+        "contact_name": "Sérgio Kato",
+        "contact": "manutencao@metaltaquaral.com.br",
+        "cnpj": "05.762.318/0001-54",
+        "deadline": "Hoje, 18/12/2026",
+        "delivery_address": null,
+        "referenced_documents": [],
+        "amount_mentioned": null
+      },
+      "items": [
+        {
+          "as_written": "4 contatores tripolares 25 A com bobina 220 V",
+          "sku": "CT-25-220",
+          "quantity": 4,
+          "unit": "peça"
+        }
+      ],
+      "alerts": [
+        "Estoque insuficiente: CT-25-220 tem só 3 peças para 4 pedidas.",
+        "Cliente sem títulos em aberto; sem restrição financeira."
+      ],
+      "next_step": "Reservar as 3 peças do CT-25-220 em estoque, lançar o pedido para retirada hoje e verificar com Compras a disponibilidade e o prazo da 4ª peça. Responder ao Sérgio o quanto antes.",
+      "suggested_reply": "Olá, Sérgio,\n\nTemos 3 contatores tripolares 25 A bobina 220 V (CT-25-220) em estoque e já estamos separando para você. Podem mandar buscar hoje; nosso horário é até 18h.\n\nPara a 4ª peça, estamos verificando a disponibilidade e o prazo e retornamos em seguida.\n\nPode confirmar o nome de quem vem retirar?\n\nAbraço,\nEquipe Horizonte",
+      "confidence": 0.95
+    },
+    "model": "claude-opus-5-5",
+    "ms": 5627,
+    "usage": {
+      "input": 170,
+      "output": 673,
+      "cacheRead": 7251,
+      "cacheWrite": 0
+    },
+    "triagedAt": "2026-12-18T03:59:37.994Z"
+  },
+  "M20": {
+    "record": {
+      "category": "billing",
+      "category_reason": "Cliente informa pagamento via Pix e pede confirmação do recebimento para liberar o pedido.",
+      "priority": "medium",
+      "priority_reason": "Cliente curva C aguardando confirmação do Pix para retirar pedido de R$ 1.250 hoje.",
+      "department": "finance",
+      "sentiment": "neutral",
+      "summary": "Quer confirmação do Pix de R$ 1.250 do pedido PV-24910 para passar e retirar o material.",
+      "customer_id": "C010",
+      "fields": {
+        "company": "RJ Instalações Elétricas (Ricardo Jesus)",
+        "contact_name": "Ricardo Jesus",
+        "contact": "(19) 99107-6654",
+        "cnpj": "38.442.915/0001-20",
+        "deadline": null,
+        "delivery_address": null,
+        "referenced_documents": [
+          "PV-24910"
+        ],
+        "amount_mentioned": "R$ 1.250,00"
+      },
+      "items": [],
+      "alerts": [
+        "PV-24910 (R$ 1.250,00) consta como aguardando confirmação do Pix no ERP.",
+        "Cliente com prazo à vista (Pix): retirada só após o financeiro confirmar o crédito."
+      ],
+      "next_step": "Pedir ao financeiro para conferir o crédito do Pix de R$ 1.250 e, confirmado, liberar o PV-24910 para retirada no balcão e avisar o Ricardo.",
+      "suggested_reply": "Oi, Ricardo! Recebi sua mensagem. Já pedi pro financeiro conferir o Pix de R$ 1.250 do pedido PV-24910. Assim que confirmar, te aviso aqui e o pedido fica liberado pra retirada no balcão. Se puder, manda o comprovante por aqui que agiliza. Equipe Horizonte",
+      "confidence": 0.95
+    },
+    "model": "claude-opus-5-5",
+    "ms": 5525,
+    "usage": {
+      "input": 120,
+      "output": 608,
+      "cacheRead": 7251,
+      "cacheWrite": 0
+    },
+    "triagedAt": "2026-12-18T03:59:42.543Z"
+  },
+  "M21": {
+    "record": {
+      "category": "other",
+      "category_reason": "Mensagem de elogio sobre a entrega, sem solicitação.",
+      "priority": "low",
+      "priority_reason": "Apenas agradecimento, sem pedido ou prazo envolvido.",
+      "department": "after_sales",
+      "sentiment": "positive",
+      "summary": "Cliente agradece pela entrega do PV-24871 (obra Residencial Ipês), que chegou correta e com ajuda do motorista na descarga.",
+      "customer_id": "C001",
+      "fields": {
+        "company": "Construtora Vale Verde Ltda",
+        "contact_name": "Marcos Tadeu",
+        "contact": "marcos.tadeu@valeverde-construtora.com.br",
+        "cnpj": "41.208.375/0001-62",
+        "deadline": null,
+        "delivery_address": null,
+        "referenced_documents": [
+          "PV-24871"
+        ],
+        "amount_mentioned": null
+      },
+      "items": [],
+      "alerts": [],
+      "next_step": "Agradecer o retorno e repassar o elogio à equipe de logística e ao motorista.",
+      "suggested_reply": "Olá, Marcos,\n\nObrigado pelo retorno! Ficamos felizes que a entrega do PV-24871 chegou certinha. Vamos repassar seu elogio à equipe de logística e ao motorista.\n\nQualquer coisa que precisar para a obra, é só chamar.\n\nAbraço,\nEquipe Horizonte",
+      "confidence": 0.97
+    },
+    "model": "claude-opus-5-5",
+    "ms": 4403,
+    "usage": {
+      "input": 167,
+      "output": 476,
+      "cacheRead": 7251,
+      "cacheWrite": 0
+    },
+    "triagedAt": "2026-12-18T03:59:41.535Z"
+  },
+  "M22": {
+    "record": {
+      "category": "return_exchange",
+      "category_reason": "A cliente pede para trocar uma tomada de 20 A que sobrou por uma de 10 A.",
+      "priority": "low",
+      "priority_reason": "Consumidora final não cadastrada, troca de item de baixo valor e sem prazo.",
+      "department": "after_sales",
+      "sentiment": "neutral",
+      "summary": "Quer trocar uma tomada 20 A que sobrou por uma de 10 A, comprada por meio do eletricista.",
+      "customer_id": null,
+      "fields": {
+        "company": null,
+        "contact_name": "Ana Beatriz Souza",
+        "contact": "ana.beatriz.souza@hotmail.com",
+        "cnpj": null,
+        "deadline": null,
+        "delivery_address": "Campinas",
+        "referenced_documents": [],
+        "amount_mentioned": null
+      },
+      "items": [
+        {
+          "as_written": "tomada de 20 A",
+          "sku": "TOM-20-BR",
+          "quantity": 1,
+          "unit": "peça"
+        },
+        {
+          "as_written": "uma de 10 A",
+          "sku": "TOM-10-BR",
+          "quantity": 1,
+          "unit": "peça"
+        }
+      ],
+      "alerts": [
+        "Remetente não cadastrada; é consumidora final e a venda provavelmente saiu no cadastro do eletricista.",
+        "Não há nota fiscal nem pedido informado para identificar a compra.",
+        "Troca por desistência só vale até 7 dias após a entrega, com nota fiscal, produto sem uso e na embalagem original."
+      ],
+      "next_step": "Pedir o nome do eletricista ou da empresa e o número da nota fiscal para localizar a compra e conferir o prazo de 7 dias. Se for o caso, orientar que a troca seja feita pelo eletricista titular do cadastro.",
+      "suggested_reply": "Olá, Ana Beatriz! Obrigado pelo contato.\n\nA troca por desistência pode ser feita em até 7 dias após a entrega, com a nota fiscal e o produto sem uso, na embalagem original.\n\nPara localizarmos a compra, você pode nos informar o nome do seu eletricista (ou da empresa dele) e o número da nota fiscal? Como a compra foi feita no cadastro dele, o ideal é que a troca seja feita por ele aqui no balcão. Assim que tivermos esses dados, verificamos e retornamos.\n\nEquipe Horizonte",
+      "confidence": 0.85
+    },
+    "model": "claude-opus-5-5",
+    "ms": 6726,
+    "usage": {
+      "input": 159,
+      "output": 791,
+      "cacheRead": 7251,
+      "cacheWrite": 0
+    },
+    "triagedAt": "2026-12-18T03:59:44.738Z"
+  },
+  "M23": {
+    "record": {
+      "category": "quote",
+      "category_reason": "Cliente pede melhoria de preço em cotação existente (COT-1187) para fechar a compra.",
+      "priority": "high",
+      "priority_reason": "Cliente curva A com concorrente 8% mais barato e intenção de fechar hoje.",
+      "department": "quotes",
+      "sentiment": "neutral",
+      "summary": "Cliente quer desconto no cabo 4 mm² da COT-1187 para fechar hoje 40 rolos, citando proposta 8% menor da concorrência.",
+      "customer_id": "C002",
+      "fields": {
+        "company": "Alicerce Engenharia e Obras Ltda",
+        "contact_name": "Fábio Nunes",
+        "contact": "fabio@alicerceeng.com.br",
+        "cnpj": "27.553.901/0001-08",
+        "deadline": "2026-12-18 (fechar hoje)",
+        "delivery_address": null,
+        "referenced_documents": [
+          "COT-1187"
+        ],
+        "amount_mentioned": "8% menor (proposta concorrente)"
+      },
+      "items": [
+        {
+          "as_written": "cabo 4 mm²",
+          "sku": "CAB-FLEX-4-PT",
+          "quantity": 40,
+          "unit": "rolo 100 m"
+        }
+      ],
+      "alerts": [
+        "Valor de tabela de 40 rolos é R$ 12.760,00, abaixo de R$ 20 mil; desconto não segue a alçada padrão do gerente comercial e precisa de aprovação.",
+        "Estoque de CAB-FLEX-4-PT é 48 rolos, suficiente para os 40.",
+        "Cor do cabo 4 mm² não informada; catálogo só tem preto, confirmar com a COT-1187.",
+        "Cliente tem NF 88230 R$ 12.760,00 em aberto, vence 09/01/2027 (não vencida)."
+      ],
+      "next_step": "Levar o pedido de desconto ao responsável comercial hoje, com o valor da COT-1187 e a proposta concorrente, e retornar ao Fábio ainda hoje com a posição.",
+      "suggested_reply": "Olá, Fábio, tudo bem?\n\nObrigado pelo retorno sobre a COT-1187. Temos os 40 rolos de cabo 4 mm² em estoque.\n\nJá levei seu pedido de melhoria de preço para a área comercial e retorno ainda hoje com a nossa melhor condição. Se puder, envie a proposta que você recebeu para agilizar a análise.\n\nAbraço,\nEquipe Horizonte",
+      "confidence": 0.9
+    },
+    "model": "claude-opus-5-5",
+    "ms": 7398,
+    "usage": {
+      "input": 175,
+      "output": 835,
+      "cacheRead": 7251,
+      "cacheWrite": 0
+    },
+    "triagedAt": "2026-12-18T03:59:45.743Z"
+  },
+  "M24": {
+    "record": {
+      "category": "order",
+      "category_reason": "Cliente pergunta sobre disponibilidade/chegada de eletroduto 1\" que aguarda para atender seu cliente.",
+      "priority": "medium",
+      "priority_reason": "Cliente curva B com cliente final esperando desde a semana passada e item com estoque zerado.",
+      "department": "sales",
+      "sentiment": "neutral",
+      "summary": "Quer saber se chegou o eletroduto corrugado 1\" que aguarda há uma semana para atender um cliente.",
+      "customer_id": "C007",
+      "fields": {
+        "company": "Depósito Santa Rita Materiais de Construção Ltda",
+        "contact_name": "Gilberto",
+        "contact": "(19) 99340-8812",
+        "cnpj": "22.187.649/0001-13",
+        "deadline": null,
+        "delivery_address": null,
+        "referenced_documents": [],
+        "amount_mentioned": null
+      },
+      "items": [
+        {
+          "as_written": "eletroduto de uma polegada",
+          "sku": "ELD-CORR-1",
+          "quantity": null,
+          "unit": "rolo 50 m"
+        }
+      ],
+      "alerts": [
+        "Estoque zerado do eletroduto corrugado 1\" (ELD-CORR-1).",
+        "Não há pedido em aberto do cliente com esse item no ERP; quantidade não informada."
+      ],
+      "next_step": "Verificar com Compras a previsão de chegada do ELD-CORR-1 e confirmar a quantidade que o Gilberto precisa; retornar a ele com a posição.",
+      "suggested_reply": "Oi, Gilberto! O eletroduto corrugado de 1\" ainda está sem estoque aqui. Vou verificar a previsão de chegada com Compras e já te retorno. Quantos rolos você precisa? Assim já deixo reservado pra você. Equipe Horizonte",
+      "confidence": 0.85
+    },
+    "model": "claude-opus-5-5",
+    "ms": 5356,
+    "usage": {
+      "input": 154,
+      "output": 599,
+      "cacheRead": 7251,
+      "cacheWrite": 0
+    },
+    "triagedAt": "2026-12-18T03:59:46.905Z"
+  }
+}

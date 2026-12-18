@@ -4,7 +4,7 @@ import { TriageStoreProvider } from '@/lib/store';
 
 import { TriageNav } from './TriageNav';
 
-export const metadata: Metadata = { title: 'Caixa de entrada' };
+export const metadata: Metadata = { title: 'Triage Desk' };
 
 export default function TriageLayout({ children }: LayoutProps<'/triage'>) {
   return (

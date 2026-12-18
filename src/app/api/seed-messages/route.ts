@@ -1,9 +1,11 @@
 import { NextResponse } from 'next/server';
 
-import { MESSAGES } from '@/data/horizonte';
+import { seededMessages } from '@/data/horizonte';
+import { isLang } from '@/lib/i18n-core';
 
-/** Seeded messages for scripts/precompute-triage.mjs. Local development only. */
-export function GET() {
+/** Seeded messages in one language, for scripts/precompute-triage.mjs. Local development only. */
+export function GET(request: Request) {
   if (process.env.NODE_ENV === 'production') return NextResponse.json({ error: 'Not found' }, { status: 404 });
-  return NextResponse.json(MESSAGES);
+  const lang = new URL(request.url).searchParams.get('lang');
+  return NextResponse.json(seededMessages(isLang(lang) ? lang : 'pt'));
 }
