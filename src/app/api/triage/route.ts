@@ -1,7 +1,7 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { NextResponse } from 'next/server';
 
-import { CHANNELS, type Channel } from '@/data/horizonte';
+import type { Channel } from '@/data/company';
 import { isLang, type Lang } from '@/lib/i18n-core';
 import { triageMessage } from '@/lib/triage';
 
@@ -53,7 +53,7 @@ export async function POST(request: Request) {
   const body = input?.body?.trim();
   if (!input || !body) return NextResponse.json({ error: m.empty }, { status: 400 });
   if (body.length > MAX_BODY) return NextResponse.json({ error: m.long }, { status: 400 });
-  const channel = (input.channel && input.channel in CHANNELS ? input.channel : 'email') as Channel;
+  const channel = (input.channel && ['whatsapp', 'email', 'form'].includes(input.channel) ? input.channel : 'email') as Channel;
 
   used += 1;
   try {

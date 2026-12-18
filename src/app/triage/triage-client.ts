@@ -1,4 +1,4 @@
-import type { InboundMessage } from '@/data/horizonte';
+import type { InboundMessage } from '@/data/company';
 import type { Lang } from '@/lib/i18n-core';
 import type { TriageResult } from '@/lib/triage-schema';
 

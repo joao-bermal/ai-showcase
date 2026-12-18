@@ -6,8 +6,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 
-import type { DepartmentId, InboundMessage } from '@/data/horizonte';
-import { seededMessages } from '@/data/horizonte';
+import { companyFor, type DepartmentId, type InboundMessage } from '@/data/company';
 import seededEn from '@/data/triaged.en.json';
 import seededPt from '@/data/triaged.pt.json';
 import type { L, Lang } from '@/lib/i18n-core';
@@ -44,7 +43,7 @@ type Persisted = {
   states: Record<string, TicketState>;
 };
 
-const KEY = 'ai-showcase:triage:v2';
+const KEY = 'ai-showcase:triage:v3';
 const EMPTY: Persisted = { custom: [], triage: {}, states: {} };
 const SEEDED: Record<Lang, Record<string, TriageResult>> = {
   pt: seededPt as Record<string, TriageResult>,
@@ -89,7 +88,7 @@ export function TriageStoreProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const tickets = useMemo<Ticket[]>(() => {
-    const seeded = seededMessages(lang).map((m) => ({ ...m, triage: SEEDED[lang][m.id] }));
+    const seeded = companyFor(lang).messages.map((m) => ({ ...m, triage: SEEDED[lang][m.id] }));
     const custom = data.custom.map((m) => ({ ...m, custom: true, triage: undefined }));
     return [...seeded, ...custom].map((m) => ({
       ...m,

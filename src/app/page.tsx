@@ -2,8 +2,7 @@
 
 import Link from 'next/link';
 
-import { COMPANY } from '@/data/horizonte';
-import { LangToggle, useLang } from '@/lib/i18n';
+import { LangToggle, useCompany, useLang } from '@/lib/i18n';
 import type { L } from '@/lib/i18n-core';
 
 const DEMOS: { href?: string; title: L; pain: L; result: L }[] = [
@@ -12,7 +11,7 @@ const DEMOS: { href?: string; title: L; pain: L; result: L }[] = [
     title: { pt: 'Caixa de entrada que se organiza sozinha', en: 'An inbox that sorts itself' },
     pain: {
       pt: 'Pedidos, cotações, cobranças e reclamações chegam misturados por WhatsApp, e-mail e site, e alguém lê um por um.',
-      en: 'Orders, quotes, billing questions and complaints arrive mixed together by WhatsApp, email and the website, and someone reads them one by one.',
+      en: 'Orders, quotes, billing questions and complaints arrive mixed together by text message, email and the website, and someone reads them one by one.',
     },
     result: {
       pt: 'A IA classifica, extrai os dados, cruza com o ERP, prioriza, indica o setor e deixa a resposta pronta. O atendente só revisa e aprova.',
@@ -43,6 +42,7 @@ const DEMOS: { href?: string; title: L; pain: L; result: L }[] = [
 
 export default function Home() {
   const { t } = useLang();
+  const company = useCompany();
 
   return (
     <main className="mx-auto max-w-5xl px-6 py-12">
@@ -53,8 +53,8 @@ export default function Home() {
       <h1 className="mt-2 text-3xl font-semibold tracking-tight text-stone-900">{t({ pt: 'Imagine que esta é a sua empresa', en: 'Imagine this is your company' })}</h1>
       <p className="mt-3 max-w-3xl text-stone-600">
         {t({
-          pt: `A ${COMPANY.name} é uma distribuidora fictícia em ${COMPANY.city}, com cerca de ${COMPANY.employees} funcionários, que atende construtoras, lojistas, indústrias e instaladores. Todas as demos usam os mesmos clientes, produtos, pedidos e títulos inventados, para contar uma história só.`,
-          en: `${COMPANY.name} is a fictional electrical materials distributor in ${COMPANY.city}, Brazil, with about ${COMPANY.employees} employees, serving builders, retailers, factories and installers. Every demo uses the same invented customers, products, orders and invoices, so they tell a single story.`,
+          pt: `A ${company.name} é uma distribuidora fictícia em ${company.city}, com cerca de ${company.employees} funcionários, que atende construtoras, lojistas, indústrias e instaladores. Todas as demos usam os mesmos clientes, produtos, pedidos e títulos inventados, para contar uma história só. Em inglês, a mesma história roda numa distribuidora americana.`,
+          en: `${company.name} is a fictional electrical supply distributor in ${company.city}, with about ${company.employees} employees, serving general contractors, retailers, manufacturers and electrical contractors. Every demo uses the same invented customers, products, orders and invoices, so they tell a single story. In Portuguese, the same story runs on a Brazilian distributor.`,
         })}
       </p>
 
@@ -95,7 +95,7 @@ export default function Home() {
       </div>
 
       <p className="mt-10 text-xs text-stone-400">
-        {t({ pt: 'Todos os nomes, CNPJs, contatos, pedidos e valores são fictícios.', en: 'All names, CNPJs (company tax IDs), contacts, orders and amounts are fictional.' })}
+        {t({ pt: 'Todos os nomes, CNPJs, contatos, pedidos e valores são fictícios.', en: 'All names, tax IDs, contacts, orders and amounts are fictional.' })}
       </p>
     </main>
   );

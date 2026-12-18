@@ -6,6 +6,8 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 
+import { companyFor, type Company } from '@/data/company';
+
 import { isLang, LOCALE, type L, type Lang } from './i18n-core';
 
 const KEY = 'ai-showcase:lang';
@@ -18,9 +20,11 @@ export function LangProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>('en');
 
   useEffect(() => {
+    // A ?lang= link (for example /?lang=pt) wins and is remembered; otherwise an explicit
+    // earlier choice. Reading both after mount keeps hydration identical to the server render.
+    const fromUrl = new URLSearchParams(window.location.search).get('lang');
+    if (isLang(fromUrl)) localStorage.setItem(KEY, fromUrl);
     const stored = localStorage.getItem(KEY);
-    // Only an explicit earlier choice changes the language; reading it after mount keeps
-    // hydration identical to the server render.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (isLang(stored) && stored !== 'en') setLangState(stored);
   }, []);
@@ -42,6 +46,11 @@ export function useLang(): LangCtx {
   const ctx = useContext(Ctx);
   if (!ctx) throw new Error('useLang must be used inside LangProvider');
   return ctx;
+}
+
+/** The fictional company for the current language: Brazilian in Portuguese, American in English. */
+export function useCompany(): Company {
+  return companyFor(useLang().lang);
 }
 
 export function LangToggle({ className = '' }: { className?: string }) {

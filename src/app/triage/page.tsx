@@ -4,8 +4,8 @@ import Link from 'next/link';
 import { useMemo, useState } from 'react';
 
 import { CategoryBadge, ChannelIcon, PriorityBadge, StatusBadge, time } from '@/components/ui';
-import { CUSTOMERS, DEPARTMENTS, type DepartmentId } from '@/data/horizonte';
-import { useLang } from '@/lib/i18n';
+import { DEPARTMENTS, type Company, type DepartmentId } from '@/data/company';
+import { useCompany, useLang } from '@/lib/i18n';
 import type { L } from '@/lib/i18n-core';
 import { STATUS_LABELS, useTriageStore, type Ticket, type TicketStatus } from '@/lib/store';
 import { CATEGORY_LABELS, PRIORITY_LABELS, type Category, type Priority } from '@/lib/triage-schema';
@@ -29,16 +29,17 @@ function Select<T extends string>({ label, value, onChange, options }: { label: 
   );
 }
 
-const customerName = (t: Ticket) => {
+const customerName = (t: Ticket, company: Company) => {
   const id = t.triage?.record.customer_id;
-  return CUSTOMERS.find((c) => c.id === id)?.name ?? t.triage?.record.fields.company ?? t.fromName;
+  return company.customers.find((c) => c.id === id)?.name ?? t.triage?.record.fields.company ?? t.fromName;
 };
 
 const isDone = (t: Ticket) => t.state.status === 'answered' || t.state.status === 'forwarded';
 
 export default function QueuePage() {
   const { tickets } = useTriageStore();
-  const { t, locale } = useLang();
+  const { t, lang } = useLang();
+  const company = useCompany();
   const [category, setCategory] = useState<Category | ''>('');
   const [priority, setPriority] = useState<Priority | ''>('');
   const [department, setDepartment] = useState<DepartmentId | ''>('');
@@ -70,7 +71,7 @@ export default function QueuePage() {
           <p className="mt-1 text-sm text-stone-500">
             {t({
               pt: `${tickets.length} mensagens de WhatsApp, e-mail e site · ${pending} pendentes · `,
-              en: `${tickets.length} messages from WhatsApp, email and the website · ${pending} pending · `,
+              en: `${tickets.length} messages by text, email and the website · ${pending} pending · `,
             })}
             <span className="font-medium text-red-700">{t({ pt: `${high} de alta prioridade`, en: `${high} high priority` })}</span>
             {t({ pt: '. A IA já leu, classificou e preparou cada uma.', en: '. AI has already read, sorted and prepared each one.' })}
@@ -115,7 +116,7 @@ export default function QueuePage() {
                   </td>
                   <td className="max-w-48 px-4 py-3">
                     <Link href={`/triage/${x.id}`} className="block truncate font-medium text-stone-900">
-                      {customerName(x)}
+                      {customerName(x, company)}
                     </Link>
                     <span className="block truncate text-xs text-stone-500">{x.fromName}</span>
                   </td>
@@ -135,7 +136,7 @@ export default function QueuePage() {
                   <td className="px-4 py-3">
                     <StatusBadge value={x.state.status} />
                   </td>
-                  <td className="px-4 py-3 text-right tabular-nums text-stone-500">{time(x.receivedAt, locale)}</td>
+                  <td className="px-4 py-3 text-right tabular-nums text-stone-500">{time(x.receivedAt, lang)}</td>
                 </tr>
               );
             })}

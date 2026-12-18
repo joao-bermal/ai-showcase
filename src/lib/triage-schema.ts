@@ -1,7 +1,7 @@
 // Output contract for the triage call. Enum values are English identifiers; the UI
 // maps them to labels in the selected language.
 
-import type { Channel, DepartmentId } from '@/data/horizonte';
+import type { Channel, DepartmentId } from '@/data/company';
 
 import type { L, Lang } from './i18n-core';
 
@@ -58,13 +58,13 @@ export const TRIAGE_SCHEMA = {
         company: nullableString,
         contact_name: nullableString,
         contact: nullableString,
-        cnpj: nullableString,
+        tax_id: nullableString,
         deadline: nullableString,
         delivery_address: nullableString,
         referenced_documents: { type: 'array', items: str },
         amount_mentioned: nullableString,
       },
-      required: ['company', 'contact_name', 'contact', 'cnpj', 'deadline', 'delivery_address', 'referenced_documents', 'amount_mentioned'],
+      required: ['company', 'contact_name', 'contact', 'tax_id', 'deadline', 'delivery_address', 'referenced_documents', 'amount_mentioned'],
       additionalProperties: false,
     },
     items: {
@@ -99,7 +99,7 @@ export type TriageFields = {
   company: string | null;
   contact_name: string | null;
   contact: string | null;
-  cnpj: string | null;
+  tax_id: string | null;
   deadline: string | null;
   delivery_address: string | null;
   referenced_documents: string[];

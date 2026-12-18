@@ -5,8 +5,8 @@ import { useParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
 import { Card, CategoryBadge, ChannelIcon, day, money, PriorityBadge, StatusBadge, time } from '@/components/ui';
-import { CATALOG, CHANNELS, CUSTOMERS, DEPARTMENTS, SEGMENTS, type DepartmentId } from '@/data/horizonte';
-import { useLang } from '@/lib/i18n';
+import { DEPARTMENTS, type DepartmentId } from '@/data/company';
+import { useCompany, useLang } from '@/lib/i18n';
 import type { L } from '@/lib/i18n-core';
 import { useTriageStore, type Ticket } from '@/lib/store';
 import { SENTIMENT_LABELS, type TriageFields, type TriageResult } from '@/lib/triage-schema';
@@ -17,7 +17,7 @@ const FIELD_LABELS: [keyof Omit<TriageFields, 'referenced_documents'>, L][] = [
   ['company', { pt: 'Empresa', en: 'Company' }],
   ['contact_name', { pt: 'Contato', en: 'Contact' }],
   ['contact', { pt: 'E-mail ou telefone', en: 'Email or phone' }],
-  ['cnpj', { pt: 'CNPJ', en: 'CNPJ (tax ID)' }],
+  ['tax_id', { pt: 'CNPJ', en: 'EIN (tax ID)' }],
   ['deadline', { pt: 'Prazo desejado', en: 'Requested deadline' }],
   ['delivery_address', { pt: 'Endereço de entrega', en: 'Delivery address' }],
   ['amount_mentioned', { pt: 'Valor citado', en: 'Amount mentioned' }],
@@ -26,7 +26,8 @@ const FIELD_LABELS: [keyof Omit<TriageFields, 'referenced_documents'>, L][] = [
 export default function TicketPage() {
   const { id } = useParams<{ id: string }>();
   const { ready, get, update } = useTriageStore();
-  const { t, locale } = useLang();
+  const { t, lang } = useLang();
+  const company = useCompany();
   const ticket = get(id);
 
   useEffect(() => {
@@ -61,7 +62,7 @@ export default function TicketPage() {
             title={t({ pt: 'Mensagem original', en: 'Original message' })}
             aside={
               <span className="text-xs text-stone-500">
-                {t(CHANNELS[ticket.channel])} · {time(ticket.receivedAt, locale)}
+                {company.channels[ticket.channel]} · {time(ticket.receivedAt, lang)}
               </span>
             }
           >
@@ -114,8 +115,9 @@ function TriageNow({ ticket }: { ticket: Ticket }) {
 }
 
 function CustomerCard({ customerId }: { customerId: string | null }) {
-  const { t, locale } = useLang();
-  const customer = CUSTOMERS.find((c) => c.id === customerId);
+  const { t, lang } = useLang();
+  const company = useCompany();
+  const customer = company.customers.find((c) => c.id === customerId);
   const title = t({ pt: 'Cliente no ERP', en: 'Customer in the ERP' });
   if (!customer) {
     return (
@@ -128,8 +130,8 @@ function CustomerCard({ customerId }: { customerId: string | null }) {
     <Card title={title} aside={<span className="rounded-full bg-stone-900 px-2 py-0.5 text-xs font-semibold text-white">{t({ pt: `Curva ${customer.tier}`, en: `Tier ${customer.tier}` })}</span>}>
       <p className="font-medium text-stone-900">{customer.name}</p>
       <p className="text-xs text-stone-500">
-        CNPJ {customer.cnpj} · {t(SEGMENTS[customer.segment])} · {customer.city} · {t({ pt: 'prazo', en: 'terms' })} {t(customer.paymentTerms)} ·{' '}
-        {t({ pt: 'média', en: 'average' })} {money(customer.monthlyAverage, locale)}
+        {company.taxIdLabel} {customer.taxId} · {company.segments[customer.segment]} · {customer.city} · {t({ pt: 'prazo', en: 'terms' })} {customer.paymentTerms} ·{' '}
+        {t({ pt: 'média', en: 'average' })} {money(customer.monthlyAverage, lang)}
         {t({ pt: '/mês', en: '/month' })}
       </p>
       <h3 className="mt-4 text-xs font-semibold uppercase tracking-wide text-stone-500">{t({ pt: 'Títulos', en: 'Invoices' })}</h3>
@@ -138,10 +140,10 @@ function CustomerCard({ customerId }: { customerId: string | null }) {
           {customer.receivables.map((r) => (
             <li key={r.invoice} className="flex justify-between gap-2">
               <span>
-                {r.invoice} · {t({ pt: 'vence', en: 'due' })} {day(r.due, locale)}
+                {r.invoice} · {t({ pt: 'vence', en: 'due' })} {day(r.due, lang)}
               </span>
               <span className={r.status === 'overdue' ? 'font-semibold text-red-700' : 'text-stone-600'}>
-                {money(r.amount, locale)} {r.status === 'overdue' ? t({ pt: '· vencido', en: '· overdue' }) : ''}
+                {money(r.amount, lang)} {r.status === 'overdue' ? t({ pt: '· vencido', en: '· overdue' }) : ''}
               </span>
             </li>
           ))}
@@ -154,9 +156,9 @@ function CustomerCard({ customerId }: { customerId: string | null }) {
         <ul className="mt-1 space-y-2 text-sm">
           {customer.recentOrders.map((o) => (
             <li key={o.number}>
-              <span className="font-medium">{o.number}</span> · {day(o.date, locale)} · {money(o.total, locale)}
+              <span className="font-medium">{o.number}</span> · {day(o.date, lang)} · {money(o.total, lang)}
               <span className="block text-xs text-stone-500">
-                {t(o.status)}. {t(o.summary)}
+                {o.status}. {o.summary}
               </span>
             </li>
           ))}
@@ -176,6 +178,7 @@ const inputClass =
 function TriagePanels({ ticket, triage }: { ticket: Ticket; triage: TriageResult }) {
   const { update, setTriage } = useTriageStore();
   const { t, lang } = useLang();
+  const company = useCompany();
   const r = triage.record;
   const done = ticket.state.status === 'answered' || ticket.state.status === 'forwarded';
   const [fields, setFields] = useState<TriageFields>(ticket.state.fields ?? r.fields);
@@ -296,7 +299,7 @@ function TriagePanels({ ticket, triage }: { ticket: Ticket; triage: TriageResult
               disabled={!reply.trim()}
               onClick={() => {
                 update(ticket.id, { status: 'answered', reply, replyEdited: reply !== (r.suggested_reply ?? ''), resolvedAt: new Date().toISOString() });
-                setNote(t({ pt: `Resposta aprovada. Envio simulado por ${CHANNELS[ticket.channel].pt}.`, en: `Reply approved. Simulated send by ${CHANNELS[ticket.channel].en}.` }));
+                setNote(t({ pt: `Resposta aprovada. Envio simulado por ${company.channels[ticket.channel]}.`, en: `Reply approved. Simulated send by ${company.channels[ticket.channel].toLowerCase()}.` }));
               }}
               className="rounded-lg bg-stone-900 px-4 py-2 font-semibold text-white disabled:opacity-50"
             >
@@ -358,9 +361,10 @@ function TriagePanels({ ticket, triage }: { ticket: Ticket; triage: TriageResult
 }
 
 function ItemsCard({ items }: { items: TriageResult['record']['items'] }) {
-  const { t, locale } = useLang();
+  const { t, lang } = useLang();
+  const company = useCompany();
   const rows = items.map((item) => {
-    const product = CATALOG.find((p) => p.sku === item.sku);
+    const product = company.catalog.find((p) => p.sku === item.sku);
     const subtotal = product && item.quantity ? product.price * item.quantity : null;
     return { item, product, subtotal };
   });
@@ -392,9 +396,9 @@ function ItemsCard({ items }: { items: TriageResult['record']['items'] }) {
                   <td className="py-2 pr-3">
                     {product ? (
                       <>
-                        <span className="text-stone-900">{t(product.name)}</span>
+                        <span className="text-stone-900">{product.name}</span>
                         <span className="block text-xs text-stone-400">
-                          {product.sku} · {t(product.unit)} · {money(product.price, locale)}
+                          {product.sku} · {product.unit} · {money(product.price, lang)}
                         </span>
                       </>
                     ) : (
@@ -405,7 +409,7 @@ function ItemsCard({ items }: { items: TriageResult['record']['items'] }) {
                     {item.quantity ?? '?'} {item.unit && <span className="text-xs text-stone-400">{item.unit}</span>}
                   </td>
                   <td className={`py-2 pr-3 text-right tabular-nums ${short ? 'font-semibold text-red-700' : 'text-stone-600'}`}>{product ? product.stock : '-'}</td>
-                  <td className="py-2 text-right tabular-nums text-stone-700">{subtotal ? money(subtotal, locale) : '-'}</td>
+                  <td className="py-2 text-right tabular-nums text-stone-700">{subtotal ? money(subtotal, lang) : '-'}</td>
                 </tr>
               );
             })}
@@ -416,7 +420,7 @@ function ItemsCard({ items }: { items: TriageResult['record']['items'] }) {
                 <td colSpan={4} className="py-2 pr-3 text-right">
                   {t({ pt: 'Total a preço de tabela', en: 'Total at list price' })}
                 </td>
-                <td className="py-2 text-right tabular-nums">{money(total, locale)}</td>
+                <td className="py-2 text-right tabular-nums">{money(total, lang)}</td>
               </tr>
             </tfoot>
           )}

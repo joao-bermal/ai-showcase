@@ -3,8 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
-import { COMPANY } from '@/data/horizonte';
-import { LangToggle, useLang } from '@/lib/i18n';
+import { LangToggle, useCompany, useLang } from '@/lib/i18n';
 import { useTriageStore } from '@/lib/store';
 
 const LINKS = [
@@ -17,12 +16,13 @@ export function TriageNav() {
   const pathname = usePathname();
   const { reset } = useTriageStore();
   const { t } = useLang();
+  const company = useCompany();
 
   return (
     <header className="border-b border-stone-200 bg-white">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 gap-y-2 px-6 py-3">
         <Link href="/" className="text-sm font-semibold text-stone-900">
-          <span className="text-amber-600">◆</span> {COMPANY.name}
+          <span className="text-amber-600">◆</span> {company.name}
         </Link>
         <nav className="flex gap-1 text-sm">
           {LINKS.map((l) => {

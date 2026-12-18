@@ -1,6 +1,6 @@
 # AI showcase
 
-Internal showcase of AI demos for small and mid-sized companies, built for brainstorming the consultancy offer. Fully bilingual: English by default, with an EN/PT toggle on every page. Every demo runs on the same fictional company, **Horizonte Materiais Elétricos**, a distributor of electrical materials in Campinas with invented customers, catalog, orders and invoices (`src/data/horizonte.ts`).
+Internal showcase of AI demos for small and mid-sized companies, built for brainstorming the consultancy offer. Fully bilingual: English by default, with an EN/PT toggle on every page. Each language runs on its own fictional company with invented customers, catalog, orders and invoices: in Portuguese, **Horizonte Materiais Elétricos**, an electrical materials distributor in Campinas, Brazil (`src/data/horizonte.ts`); in English, **Horizon Ridge Electric Supply**, an electrical supply distributor in Columbus, Ohio (`src/data/horizon-us.ts`). Both play out the same scenarios, so the demos stay parallel. `?lang=pt` opens the site straight in Portuguese.
 
 ## Demos
 
@@ -14,7 +14,7 @@ Internal showcase of AI demos for small and mid-sized companies, built for brain
 
 ## Inbox triage
 
-- 24 realistic messages from WhatsApp, email and the website form, each written in Portuguese and English (`src/data/horizonte.ts`).
+- 24 realistic messages per company (WhatsApp or text message, email and the website form), written for each country's customers.
 - One Claude call per message (`src/lib/triage.ts`, model `claude-opus-5-5`, structured outputs), with instructions and ERP data in the selected language. The fictional ERP (customers, open invoices, recent orders, catalog with stock) is in the cached system prompt, so the model can raise alerts such as an overdue invoice, an order held by finance or an item out of stock.
 - Screens: queue with filters, detail with the original message next to the extracted fields (editable), ERP customer card, catalog matching, priority reason and the suggested reply with approve or forward; a dashboard; and a live "paste your message" mode.
 - Queue state (approvals, edits, pasted messages) is kept in the browser's localStorage, per language. "Restaurar demo" clears it. Nothing is ever sent.

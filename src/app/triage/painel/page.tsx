@@ -3,7 +3,7 @@
 import { useState } from 'react';
 
 import { Card } from '@/components/ui';
-import { DEPARTMENTS, type DepartmentId } from '@/data/horizonte';
+import { DEPARTMENTS, type DepartmentId } from '@/data/company';
 import { useLang } from '@/lib/i18n';
 import type { L } from '@/lib/i18n-core';
 import { useTriageStore } from '@/lib/store';
