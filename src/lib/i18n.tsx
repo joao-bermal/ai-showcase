@@ -1,7 +1,8 @@
 'use client';
 
-// Language selection for the whole showcase. The choice is kept in localStorage; the
-// first render is always Portuguese so server and client markup match.
+// Language selection for the whole showcase. English is the default; a visitor who picks
+// Portuguese keeps that choice in localStorage. The first render is always English so server
+// and client markup match.
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 
@@ -14,14 +15,14 @@ type LangCtx = { lang: Lang; setLang: (lang: Lang) => void; t: (value: L) => str
 const Ctx = createContext<LangCtx | null>(null);
 
 export function LangProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>('pt');
+  const [lang, setLangState] = useState<Lang>('en');
 
   useEffect(() => {
     const stored = localStorage.getItem(KEY);
-    const initial = isLang(stored) ? stored : navigator.language.toLowerCase().startsWith('pt') ? 'pt' : 'en';
-    // Reading the stored choice after mount keeps hydration identical to the server render.
+    // Only an explicit earlier choice changes the language; reading it after mount keeps
+    // hydration identical to the server render.
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setLangState(initial);
+    if (isLang(stored) && stored !== 'en') setLangState(stored);
   }, []);
 
   useEffect(() => {
@@ -46,8 +47,8 @@ export function useLang(): LangCtx {
 export function LangToggle({ className = '' }: { className?: string }) {
   const { lang, setLang } = useLang();
   return (
-    <div className={`inline-flex rounded-lg border border-stone-300 bg-white p-0.5 text-xs font-semibold ${className}`} role="group" aria-label="Idioma / Language">
-      {(['pt', 'en'] as const).map((l) => (
+    <div className={`inline-flex rounded-lg border border-stone-300 bg-white p-0.5 text-xs font-semibold ${className}`} role="group" aria-label="Language / Idioma">
+      {(['en', 'pt'] as const).map((l) => (
         <button
           key={l}
           onClick={() => setLang(l)}

@@ -47,7 +47,7 @@ export default function Home() {
   return (
     <main className="mx-auto max-w-5xl px-6 py-12">
       <div className="flex items-start justify-between gap-4">
-        <p className="text-xs font-semibold uppercase tracking-wider text-amber-700">{t({ pt: 'Vitrine de IA · ambiente interno de brainstorming', en: 'AI showcase · internal brainstorming space' })}</p>
+        <p className="text-xs font-semibold uppercase tracking-wider text-amber-700">{t({ pt: 'Showcase de IA · ambiente interno de brainstorming', en: 'AI showcase · internal brainstorming space' })}</p>
         <LangToggle />
       </div>
       <h1 className="mt-2 text-3xl font-semibold tracking-tight text-stone-900">{t({ pt: 'Imagine que esta é a sua empresa', en: 'Imagine this is your company' })}</h1>

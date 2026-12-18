@@ -1,6 +1,6 @@
 # AI showcase
 
-Internal showcase of AI demos for small and mid-sized companies, built for brainstorming the consultancy offer. Fully bilingual (Portuguese and English, PT/EN toggle on every page). Every demo runs on the same fictional company, **Horizonte Materiais Elétricos**, a distributor of electrical materials in Campinas with invented customers, catalog, orders and invoices (`src/data/horizonte.ts`).
+Internal showcase of AI demos for small and mid-sized companies, built for brainstorming the consultancy offer. Fully bilingual: English by default, with an EN/PT toggle on every page. Every demo runs on the same fictional company, **Horizonte Materiais Elétricos**, a distributor of electrical materials in Campinas with invented customers, catalog, orders and invoices (`src/data/horizonte.ts`).
 
 ## Demos
 

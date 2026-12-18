@@ -7,5 +7,5 @@ import { isLang } from '@/lib/i18n-core';
 export function GET(request: Request) {
   if (process.env.NODE_ENV === 'production') return NextResponse.json({ error: 'Not found' }, { status: 404 });
   const lang = new URL(request.url).searchParams.get('lang');
-  return NextResponse.json(seededMessages(isLang(lang) ? lang : 'pt'));
+  return NextResponse.json(seededMessages(isLang(lang) ? lang : 'en'));
 }

@@ -26,7 +26,7 @@ export default function LoginPage() {
     <main className="flex min-h-screen items-center justify-center px-6">
       <form onSubmit={submit} className="w-full max-w-sm rounded-xl border border-stone-200 bg-white p-6">
         <div className="flex items-center justify-between">
-          <h1 className="text-lg font-semibold">{t({ pt: 'Vitrine de IA', en: 'AI Showcase' })}</h1>
+          <h1 className="text-lg font-semibold">{t({ pt: 'Showcase de IA', en: 'AI Showcase' })}</h1>
           <LangToggle />
         </div>
         <p className="mt-1 text-sm text-stone-500">{t({ pt: 'Ambiente interno. Digite a senha de acesso.', en: 'Internal space. Enter the access password.' })}</p>

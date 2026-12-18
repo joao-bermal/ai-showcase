@@ -41,7 +41,7 @@ export async function POST(request: Request) {
   const input = (await request.json().catch(() => null)) as {
     lang?: string; channel?: string; from?: string; fromName?: string; subject?: string; body?: string; receivedAt?: string;
   } | null;
-  const lang: Lang = isLang(input?.lang) ? input.lang : 'pt';
+  const lang: Lang = isLang(input?.lang) ? input.lang : 'en';
   const m = MSG[lang];
 
   if (Date.now() - windowStart > 24 * 60 * 60 * 1000) {

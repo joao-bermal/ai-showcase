@@ -8,14 +8,14 @@ import './globals.css';
 const inter = Inter({ variable: '--font-inter', subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: { default: 'Vitrine de IA | AI Showcase', template: '%s | AI Showcase' },
-  description: 'Demos de IA aplicada a uma distribuidora fictícia. AI demos for a fictional Brazilian distributor. Dados inventados, invented data.',
+  title: { default: 'AI Showcase', template: '%s | AI Showcase' },
+  description: 'AI demos for a fictional Brazilian distributor of electrical materials. All data is invented. Available in English and Portuguese.',
   robots: { index: false, follow: false },
 };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="pt-BR" className={`${inter.variable} h-full antialiased`}>
+    <html lang="en-US" className={`${inter.variable} h-full antialiased`}>
       <body className="min-h-full">
         <LangProvider>{children}</LangProvider>
       </body>
