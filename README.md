@@ -1,6 +1,6 @@
 # AI showcase
 
-Internal showcase of AI demos for small and mid-sized companies, built for brainstorming the consultancy offer. Fully bilingual: English by default, with an EN/PT toggle on every page. Each language runs on its own fictional company with invented customers, catalog, orders and invoices: in Portuguese, **Horizonte Materiais Elétricos**, an electrical materials distributor in Campinas, Brazil (`src/data/horizonte.ts`); in English, **Horizon Ridge Electric Supply**, an electrical supply distributor in Columbus, Ohio (`src/data/horizon-us.ts`). Both play out the same scenarios, so the demos stay parallel. `?lang=pt` opens the site straight in Portuguese.
+Internal showcase of AI demos for small and mid-sized companies, built for brainstorming the consultancy offer. Fully bilingual: Portuguese by default (the consultancy starts in Brazil), with a PT/EN toggle on every page. Each language runs on its own fictional company with invented customers, catalog, orders and invoices: in Portuguese, **Horizonte Materiais Elétricos**, an electrical materials distributor in Campinas, Brazil (`src/data/horizonte.ts`); in English, **Horizon Ridge Electric Supply**, an electrical supply distributor in Columbus, Ohio (`src/data/horizon-us.ts`). Both play out the same scenarios, so the demos stay parallel. `?lang=en` opens the site straight in English.
 
 ## Demos
 

@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="en-US" className={`${fraunces.variable} ${plex.variable} h-full antialiased`}>
+    <html lang="pt-BR" className={`${fraunces.variable} ${plex.variable} h-full antialiased`}>
       <body className="min-h-full">
         <LangProvider>{children}</LangProvider>
       </body>
