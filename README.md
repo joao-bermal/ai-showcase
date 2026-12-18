@@ -1,0 +1,33 @@
+# AI showcase
+
+Internal showcase of AI demos for small and mid-sized Brazilian companies, built for brainstorming the consultancy offer. Every demo runs on the same fictional company, **Horizonte Materiais Elétricos**, a distributor of electrical materials in Campinas with invented customers, catalog, orders and invoices (`src/data/horizonte.ts`).
+
+## Demos
+
+| Demo | Status |
+|---|---|
+| Inbox triage: classify, extract, cross-check with the ERP, prioritize, route and draft a reply for a human to approve | Ready (`/triage`) |
+| Order reader: PDF, photo or message to a structured order | Planned |
+| Quick quote: material list matched to the catalog with prices and stock | Planned |
+| Ask your data: questions in Portuguese over the fictional ERP | Planned |
+| Monthly management report written from the numbers | Planned |
+
+## Inbox triage
+
+- 24 realistic messages from WhatsApp, email and the website form (`MESSAGES` in `src/data/horizonte.ts`).
+- One Claude call per message (`src/lib/triage.ts`, model `claude-opus-5-5`, structured outputs). The fictional ERP (customers, open invoices, recent orders, catalog with stock) is in the cached system prompt, so the model can raise alerts such as an overdue invoice, an order held by finance or an item out of stock.
+- Screens: queue with filters, detail with the original message next to the extracted fields (editable), ERP customer card, catalog matching, priority reason and the suggested reply with approve or forward; a dashboard; and a live "paste your message" mode.
+- Queue state (approvals, edits, pasted messages) is kept in the browser's localStorage. "Restaurar demo" clears it. Nothing is ever sent.
+
+## Run locally
+
+```bash
+npm install
+cp .env.example .env.local      # set ANTHROPIC_API_KEY
+npm run dev                     # http://localhost:3000
+npm run precompute              # with the dev server running: triages the 24 seeded messages into src/data/triaged.json
+```
+
+## Hosted
+
+Set `ANTHROPIC_API_KEY` and `DEMO_PASSWORD` in the Vercel project. The password gate (`src/proxy.ts`) protects every page and API route; `LIVE_TRIAGE_DAILY_LIMIT` caps live triage calls per server instance. Keep a spend limit on the Claude Console workspace as the real ceiling.
