@@ -77,7 +77,7 @@ export default function QueuePage() {
             {t({ pt: '. A IA já leu, classificou e preparou cada uma.', en: '. AI has already read, sorted and prepared each one.' })}
           </p>
         </div>
-        <Link href="/triage/nova" className="rounded-lg bg-amber-600 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-700">
+        <Link href="/triage/nova" className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700">
           {t({ pt: 'Cole uma mensagem real', en: 'Paste a real message' })}
         </Link>
       </div>
@@ -108,7 +108,7 @@ export default function QueuePage() {
               const r = x.triage?.record;
               const dept = x.state.forwardedTo ?? r?.department;
               return (
-                <tr key={x.id} className={`hover:bg-amber-50/40 ${isDone(x) ? 'opacity-60' : ''}`}>
+                <tr key={x.id} className={`hover:bg-brand-50/50 ${isDone(x) ? 'opacity-60' : ''}`}>
                   <td className="px-4 py-3">
                     <Link href={`/triage/${x.id}`}>
                       <ChannelIcon channel={x.channel} />

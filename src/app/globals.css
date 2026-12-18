@@ -1,18 +1,70 @@
 @import "tailwindcss";
 
+/*
+ * Art direction: Next Consultoria Empresarial, drawn in João's editorial style.
+ * Paper and ink neutrals, one restrained accent (Next teal), Fraunces for display
+ * type and IBM Plex Sans for everything else. No glow, no gradients.
+ */
 :root {
-  --background: #fafaf9;
-  --foreground: #1c1917;
+  --background: #f7f5f0;
+  --foreground: #14161a;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter);
+  --font-sans: var(--font-plex);
+  --font-display: var(--font-fraunces);
+
+  /* Warm paper and ink neutrals replace Tailwind's stone scale everywhere. */
+  --color-stone-50: #f7f5f0;
+  --color-stone-100: #efece5;
+  --color-stone-200: #e2ded5;
+  --color-stone-300: #d0cbc1;
+  --color-stone-400: #9d9a93;
+  --color-stone-500: #6b6f76;
+  --color-stone-600: #50545b;
+  --color-stone-700: #3b3f46;
+  --color-stone-800: #25282d;
+  --color-stone-900: #14161a;
+  --color-stone-950: #0f1110;
+
+  /* Next teal, toned down from the neon of the flyers. Amber stays for warnings. */
+  --color-brand-50: #eef6f4;
+  --color-brand-100: #d5ebe7;
+  --color-brand-200: #aed7d0;
+  --color-brand-300: #7fbdb4;
+  --color-brand-400: #4c9f95;
+  --color-brand-500: #2b857b;
+  --color-brand-600: #1a6f66;
+  --color-brand-700: #145a53;
+  --color-brand-800: #104843;
+  --color-brand-900: #0d3b37;
+  --color-brand-soft: #7fd1c4;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+h1,
+.display {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background: var(--color-brand-200);
+  color: var(--color-stone-900);
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-brand-600);
 }

@@ -63,7 +63,7 @@ export function StatusBadge({ value }: { value: TicketStatus }) {
 
 export function ChannelIcon({ channel }: { channel: Channel }) {
   const company = useCompany();
-  const style = { whatsapp: 'bg-green-600', email: 'bg-sky-600', form: 'bg-stone-600' }[channel];
+  const style = { whatsapp: 'bg-brand-600', email: 'bg-stone-800', form: 'bg-stone-500' }[channel];
   const letter = { whatsapp: company.currency === 'USD' ? 'T' : 'W', email: '@', form: 'F' }[channel];
   return (
     <span title={company.channels[channel]} className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold text-white ${style}`}>

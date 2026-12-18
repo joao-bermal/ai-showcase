@@ -94,8 +94,8 @@ export default function DashboardPage() {
         <Stat label={t({ pt: 'Custo médio de IA', en: 'Average AI cost' })} value={`US$ ${fmt(cost / n, 3)}`} hint={t({ pt: 'por mensagem, preço de tabela do modelo', en: 'per message, at model list price' })} />
       </div>
 
-      <div className="mt-5 rounded-xl border border-amber-300 bg-amber-50 p-5">
-        <p className="text-sm text-amber-900">
+      <div className="mt-5 rounded-xl border border-brand-200 bg-brand-50 p-5">
+        <p className="text-sm text-brand-900">
           {t({ pt: 'Se uma pessoa leva', en: 'If a person takes' })}
           <input
             type="number"
@@ -103,7 +103,7 @@ export default function DashboardPage() {
             max={30}
             value={manualMinutes}
             onChange={(e) => setManualMinutes(Math.max(1, Number(e.target.value) || 1))}
-            className="mx-2 w-14 rounded border border-amber-400 bg-white px-1.5 py-0.5 text-center tabular-nums"
+            className="mx-2 w-14 rounded border border-brand-300 bg-white px-1.5 py-0.5 text-center tabular-nums"
           />
           {t({
             pt: `minutos para ler, consultar o sistema e encaminhar cada mensagem, estas ${triaged.length} mensagens custariam cerca de `,
@@ -121,13 +121,13 @@ export default function DashboardPage() {
 
       <div className="mt-5 grid gap-5 lg:grid-cols-3">
         <Card title={t({ pt: 'Por categoria', en: 'By category' })}>
-          <Bars counts={byCategory} labels={CATEGORY_LABELS} color="bg-amber-500" />
+          <Bars counts={byCategory} labels={CATEGORY_LABELS} color="bg-brand-500" />
         </Card>
         <Card title={t({ pt: 'Por prioridade', en: 'By priority' })}>
-          <Bars counts={byPriority} labels={PRIORITY_LABELS} color="bg-red-400" />
+          <Bars counts={byPriority} labels={PRIORITY_LABELS} color="bg-[#c0705e]" />
         </Card>
         <Card title={t({ pt: 'Por setor', en: 'By team' })}>
-          <Bars counts={byDepartment} labels={DEPARTMENTS} color="bg-sky-500" />
+          <Bars counts={byDepartment} labels={DEPARTMENTS} color="bg-stone-700" />
         </Card>
       </div>
     </div>

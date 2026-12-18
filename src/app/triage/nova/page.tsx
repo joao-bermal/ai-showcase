@@ -138,7 +138,7 @@ export default function NewMessagePage() {
               setSubject(ex.subject ?? '');
               setBody(ex.body);
             }}
-            className="rounded-full border border-stone-300 bg-white px-3 py-1 text-xs text-stone-700 hover:border-amber-500"
+            className="rounded-full border border-stone-300 bg-white px-3 py-1 text-xs text-stone-700 hover:border-brand-500"
           >
             {ex.label}
           </button>
@@ -186,7 +186,7 @@ export default function NewMessagePage() {
             })}
           </p>
           {error && <p className="text-sm text-red-600">{error}</p>}
-          <button disabled={pending || !body.trim()} className="rounded-lg bg-amber-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-amber-700 disabled:opacity-60">
+          <button disabled={pending || !body.trim()} className="rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-60">
             {pending
               ? t({ pt: `A IA está lendo, cruzando com o ERP e redigindo... ${elapsed} s`, en: `AI is reading, checking the ERP and drafting... ${elapsed} s` })
               : t({ pt: 'Triar mensagem', en: 'Triage message' })}
